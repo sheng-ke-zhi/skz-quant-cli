@@ -2481,6 +2481,32 @@ fn portfolio_latest_positions_uses_uncached_endpoint_and_preserves_snapshots() {
 }
 
 #[test]
+fn portfolio_chinese_alias_is_encoded_once_under_api_prefix() {
+    let server = MockServer::start();
+    let cfg = config_with_token("sk_test");
+    for (command, suffix) in [
+        ("latest-positions", "/positions/latest"),
+        ("config", "/config"),
+    ] {
+        let m = server.mock(|when, then| {
+            when.method(GET).path(format!(
+                "/open/v1/research/portfolios/%E7%A8%B3%E5%81%A5%E7%BB%84%E5%90%881sss{suffix}"
+            ));
+            then.status(404).json_body(serde_json::json!({
+                "code": 40400, "msg": "组合别名不存在或已停用", "data": null
+            }));
+        });
+        let out = skz(&cfg)
+            .args(["portfolio", command, "稳健组合1sss"])
+            .env("SKZ_BASE_URL", format!("{}/open/v1", server.base_url()))
+            .output()
+            .unwrap();
+        m.assert_calls(1);
+        assert_eq!(json(&out.stderr)["error"]["status"], 404);
+    }
+}
+
+#[test]
 fn portfolio_latest_positions_propagates_missing_portfolio() {
     let server = MockServer::start();
     let m = server.mock(|when, then| {

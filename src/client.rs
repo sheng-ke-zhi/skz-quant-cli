@@ -54,6 +54,19 @@ pub struct Client {
     read_only: bool,
 }
 
+// 中文别名与组合编号均作为单个原始路径段编码。
+fn portfolio_path(code: &str, suffix: &str) -> Result<String, Error> {
+    if matches!(code, "" | "." | "..") {
+        return Err(Error::Args("无效的组合编号或别名".to_string()));
+    }
+    let mut url = url::Url::parse("http://localhost/research/portfolios")
+        .expect("固定的 HTTP URL 必须可解析");
+    url.path_segments_mut()
+        .expect("HTTP URL 必须支持 path segments")
+        .push(code);
+    Ok(format!("{}{suffix}", url.path()))
+}
+
 impl Client {
     pub fn new(cfg: &Config, token: Token) -> Self {
         // http_status_as_error(false)：非 2xx 也走 Ok(resp)，好让我们自己读
@@ -1274,12 +1287,12 @@ impl Client {
     /// `GET /research/portfolios/{code}` 组合详情；缺少绩效产物时仍返回配置，
     /// 由响应中的 `has_performance` 标识是否需要刷新。
     pub fn portfolio_get(&self, code: &str) -> Result<PortfolioDetail, Error> {
-        self.get_research_json(&format!("/research/portfolios/{code}"), NO_QUERY)
+        self.get_research_json(&portfolio_path(code, "")?, NO_QUERY)
     }
 
     /// `GET /research/portfolios/{code}/config` 已保存的 TOML 原文，不解析或补全配置。
     pub fn portfolio_config(&self, code: &str) -> Result<PortfolioConfigContent, Error> {
-        self.get_research_json(&format!("/research/portfolios/{code}/config"), NO_QUERY)
+        self.get_research_json(&portfolio_path(code, "/config")?, NO_QUERY)
     }
 
     /// `GET /research/portfolios/{code}/positions/latest` 最新已落盘目标持仓；每次发起请求，要求代理重新读取且不存储响应。
@@ -1288,8 +1301,9 @@ impl Client {
         code: &str,
     ) -> Result<PortfolioLatestPositions, Error> {
         let url = format!(
-            "{}/research/portfolios/{code}/positions/latest",
-            self.base_url
+            "{}{}",
+            self.base_url,
+            portfolio_path(code, "/positions/latest")?
         );
         let auth = format!("Bearer {}", self.token.expose());
         match self
@@ -1311,7 +1325,7 @@ impl Client {
         code: &str,
         query: &[(&str, String)],
     ) -> Result<PortfolioPositionRisk, Error> {
-        self.get_research_json(&format!("/research/portfolios/{code}/position-risk"), query)
+        self.get_research_json(&portfolio_path(code, "/position-risk")?, query)
     }
 
     /// `GET /research/portfolios/{code}/refresh-status` 刷新任务状态。
@@ -1319,15 +1333,12 @@ impl Client {
         &self,
         code: &str,
     ) -> Result<Option<PortfolioRefreshStatus>, Error> {
-        self.get_research_json(
-            &format!("/research/portfolios/{code}/refresh-status"),
-            NO_QUERY,
-        )
+        self.get_research_json(&portfolio_path(code, "/refresh-status")?, NO_QUERY)
     }
 
     /// `GET /research/portfolios/{code}/report` HTML 报告。
     pub fn portfolio_report(&self, code: &str) -> Result<serde_json::Value, Error> {
-        self.get_text(&format!("/research/portfolios/{code}/report"))
+        self.get_text(&portfolio_path(code, "/report")?)
     }
 
     /// `PATCH /research/portfolios/{code}/status` 修改组合生命周期状态。
@@ -1340,7 +1351,7 @@ impl Client {
         let body = serde_json::json!({"expected_status": expected_status, "status": status});
         self.send_research_json(
             "PATCH",
-            &format!("/research/portfolios/{code}/status"),
+            &portfolio_path(code, "/status")?,
             NO_QUERY,
             Some(&body),
         )
@@ -1348,12 +1359,7 @@ impl Client {
 
     /// `DELETE /research/portfolios/{code}` 删除组合。
     pub fn portfolio_delete(&self, code: &str) -> Result<serde_json::Value, Error> {
-        self.send_research_json::<(), _>(
-            "DELETE",
-            &format!("/research/portfolios/{code}"),
-            NO_QUERY,
-            None,
-        )
+        self.send_research_json::<(), _>("DELETE", &portfolio_path(code, "")?, NO_QUERY, None)
     }
 
     /// `POST /research/portfolios` 建组合（body 由 stdin 透传）。202 Accepted：
@@ -1366,7 +1372,7 @@ impl Client {
     pub fn portfolio_refresh(&self, code: &str) -> Result<CreatePortfolioAck, Error> {
         self.send_research_json(
             "POST",
-            &format!("/research/portfolios/{code}/refresh"),
+            &portfolio_path(code, "/refresh")?,
             NO_QUERY,
             Option::<&serde_json::Value>::None,
         )
