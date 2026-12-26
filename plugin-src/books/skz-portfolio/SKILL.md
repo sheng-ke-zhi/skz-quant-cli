@@ -1,6 +1,6 @@
 ---
 name: skz-portfolio
-description: 用 skz CLI 管理胜可知（Shengkezhi）量化平台上的组合（portfolio）资产——把多个实盘策略按权重打包成一个组合、查组合净值/回撤/持仓/再平衡权重。当用户提到「我的组合」「策略组合」「多策略打包/配置权重」「组合净值/回撤」「再平衡」，或要把几个实盘策略组合到一起时使用。不负责单个策略的实盘运营（那是 skz-strategy）。
+description: 用 skz CLI 管理胜可知（Shengkezhi）量化平台上的组合（portfolio）资产——把多个实盘策略按权重打包成一个组合、查组合净值/回撤/持仓/再平衡权重。当用户提到「我的组合」「策略组合」「多策略打包/配置权重」「组合净值/回撤」「组合持仓风险」「再平衡」，或要把几个实盘策略组合到一起时使用。不负责单个策略的实盘运营（那是 skz-strategy）。
 ---
 
 # skz 技能 · portfolio（组合管理）
@@ -79,7 +79,7 @@ skz portfolio position-risk <code> --granularity daily  # 持仓风险，可选 
 skz portfolio report <code>  # 返回 {contentType,body}；body 是完整 HTML，通常很大
 ```
 
-`position-risk` 只读已生成风险，不触发组合计算。返回 `{available, rows}`，每行包含 `dt` 和七项指标：`total_risk`（总风险）、`long_risk`（多方风险）、`short_risk`（空方风险）、`net_exposure`（净敞口）、`max_single_risk`（最大单项风险）、`herfindahl`（集中度原值）、`long_short_ratio`（多空风险比）。保留 null 与源时间，不把总风险和 Herfindahl 原值当百分比。`available=false` 表示尚未生成；`available=true` 且 `rows=[]` 表示所选区间无数据，均不能当作零风险。`--sdt`/`--edt` 为含边界的 YYYY-MM-DD；`--granularity` 可选 raw/daily，省略时使用后端默认 raw。
+`position-risk` 只读已生成风险，不触发组合计算。返回 `{available, rows}`，每行包含 `dt` 和七项指标：`total_risk`（总风险）、`long_risk`（多方风险）、`short_risk`（空方风险）、`net_exposure`（净敞口）、`max_single_risk`（最大单项风险）、`herfindahl`（集中度原值）、`long_short_ratio`（多空风险比）。保留 null 与源时间，不把总风险和 Herfindahl 原值当百分比。`available=false` 表示尚未生成；`available=true` 且 `rows=[]` 表示所选区间无数据，均不能当作零风险。`--sdt`/`--edt` 为含边界的 YYYY-MM-DD；`--granularity` 可选 raw/daily，省略时使用后端默认 raw。daily 保留每天最后一个真实业务时点，不改写时区。指标为 null 时不能补零。读取不到风险产物时只报告缺失，不自动触发刷新。
 
 `list` 每一项的核心指标（`annual_return`/`sharpe`/`max_drawdown`/`abs_return`）在组合还没生成好之前是 `null`，不是 `0`——别把 `null` 当成"表现是 0"。
 
