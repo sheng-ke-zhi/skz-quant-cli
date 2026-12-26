@@ -16,5 +16,6 @@ pub mod plugin;
 pub mod retry;
 pub mod token;
 pub mod update;
+pub mod youpu;
 
 pub use error::{Action, Error, ErrorBody, Kind};

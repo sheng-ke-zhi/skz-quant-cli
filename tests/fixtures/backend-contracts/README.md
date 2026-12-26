@@ -4,6 +4,7 @@
 
 - user-research-backend：20bb9988768a6075adf7b7d8ca7d98029c22a7d5。
 - skz-backend：59e14d152dfc1a9316cf26d6a6866b6e45b8f8dd（以当前本地工作区端点实现核对；下文报告记录完整来源）。
+- 有谱按 `youpu/apps/server/Program.cs` 和 `YoupuProxy.cs` 核对八项授权接口与匿名健康检查。命令级用例位于 `tests/support/youpu.rs`。
 - 钱包按支付服务 client WalletSummaryVo 核对，不套用 admin CashSummaryVo 的可空性。
 
 更新时从对应后端代码生成 `/api/openapi.json`，保存为本地文件后运行：

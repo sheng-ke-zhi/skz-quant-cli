@@ -14,7 +14,9 @@ use crate::credentials::{self, IdentityInfo, OAuthCredential, WritePolicy};
 use crate::error::Error;
 
 const CLIENT_ID: &str = "skz-cli";
-const SCOPES: &str = "market:read research:mining:write strategy:write";
+const READ_SCOPES: &str = "market:read research:mining:write strategy:write youpu:read";
+const WRITE_SCOPES: &str =
+    "market:read research:mining:write strategy:write youpu:read youpu:write";
 
 #[derive(Deserialize)]
 struct Discovery {
@@ -90,12 +92,17 @@ fn token_endpoint(value: &str, base_url: &str) -> Result<Url, Error> {
 
 fn authorization_endpoint(value: &str, base_url: &str) -> Result<Url, Error> {
     let url = checked_url(value)?;
-    // 生产发现配置仍指向官网旧地址；量化 SPA 已部署到 quant 子域。
-    // 只兼容这个已知旧地址，其他环境与自定义部署继续使用发现结果。
-    if api_origin(base_url)?.origin() == api_origin(crate::config::DEFAULT_BASE_URL)?.origin()
+    // 量化 SPA 和 API 分域部署。只修正两个已知环境各自的旧发现地址，保留自定义地址。
+    let origin = api_origin(base_url)?;
+    if origin.origin() == api_origin(crate::config::DEFAULT_BASE_URL)?.origin()
         && url.as_str() == "https://shengkezhi.com/oauth/authorize"
     {
         return checked_url(crate::config::DEFAULT_OAUTH_AUTHORIZATION_URL);
+    }
+    if origin.as_str() == "https://tapi.shengkezhi.cn/"
+        && url.as_str() == "https://tapi.shengkezhi.cn/oauth/authorize"
+    {
+        return checked_url("https://tquant.shengkezhi.cn/oauth/authorize");
     }
     Ok(url)
 }
@@ -214,10 +221,19 @@ pub fn login(options: LoginOptions<'_>) -> Result<IdentityInfo, Error> {
         ("redirect_uri", &redirect),
         ("code_challenge", &challenge),
         ("code_challenge_method", "S256"),
-        ("scope", SCOPES),
+        (
+            "scope",
+            if options.write_policy.is_read_only() {
+                READ_SCOPES
+            } else {
+                WRITE_SCOPES
+            },
+        ),
         ("state", &state),
     ]);
-    eprintln!("请在运行 CLI 的电脑上打开链接并完成授权：\n{authorize}");
+    // 与量化站显示相同的短码，方便用户区分同时发起的授权。
+    let confirmation = state[..6].to_ascii_uppercase();
+    eprintln!("请在运行 CLI 的电脑上打开链接，核对终端确认码 {confirmation} 后授权\n{authorize}");
     if !options.no_browser {
         open_browser(authorize.as_str());
     }
@@ -388,6 +404,31 @@ mod tests {
         assert_eq!(
             pkce_challenge(verifier),
             "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        );
+    }
+
+    #[test]
+    fn test_api_legacy_authorization_uses_test_frontend_only() {
+        let endpoint = "https://tapi.shengkezhi.cn/oauth/authorize";
+        let staging = "https://tapi.shengkezhi.cn/open/v1";
+        let auth = authorization_endpoint(endpoint, staging).unwrap();
+        assert_eq!(
+            auth.as_str(),
+            "https://tquant.shengkezhi.cn/oauth/authorize"
+        );
+        assert_eq!(
+            auth.join("success").unwrap().host_str(),
+            Some("tquant.shengkezhi.cn")
+        );
+        assert_eq!(
+            authorization_endpoint(endpoint, "https://custom.example.com/open/v1")
+                .unwrap()
+                .as_str(),
+            endpoint
+        );
+        assert_eq!(
+            api_origin(staging).unwrap().as_str(),
+            "https://tapi.shengkezhi.cn/"
         );
     }
 

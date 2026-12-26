@@ -1,6 +1,6 @@
 # CLI 与当前后端契约对齐
 
-核对全部已支持的业务 HTTP 路由：114 个（研究后端 70、C# 平台后端 43、支付服务 1）。清单见 `tests/fixtures/backend-contracts/routes.json`；本地 auth/plugin/update 操作沿用现有测试。额外扫描 client 的真实路径字符串，发现并补登了组合最新目标持仓接口，避免只核对已有注释清单。
+核对全部已支持的业务 HTTP 路由：124 个（研究后端 71、C# 平台后端 43、支付服务 1、有谱 9 个，含匿名健康检查）。清单见 `tests/fixtures/backend-contracts/routes.json`；本地 auth/plugin/update 操作沿用现有测试。额外扫描 client 的真实路径字符串，发现并补登了组合最新目标持仓接口，避免只核对已有注释清单。
 
 事实来源为本地代码和研究后端生成的 OpenAPI，未调用线上付费接口：
 
@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | user-research-backend | 20bb9988768a6075adf7b7d8ca7d98029c22a7d5 | 公开路由、请求参数、typed DTO、生成 OpenAPI、成功信封及空响应 |
 | skz-backend | 59e14d152dfc1a9316cf26d6a6866b6e45b8f8dd | Market/Explore/Mining/Realtime/Tasks/LLM/Stats/PortfolioCreation 端点、网关路径映射 |
+| youpu | `apps/server/Program.cs` | 模型评测 8 个业务接口和健康检查，经 `YoupuProxy` 代理 |
 | rs-skz-service | 560315bd4430706187a5d9ed7328d71d08d84e19 | client WalletSummaryVo 及现金账户字段 |
 
 代码快照不等于线上已部署版本；旧部署缺少新字段时保留兼容，不编造空持仓、零计数或不存在的身份信息。

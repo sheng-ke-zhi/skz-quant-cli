@@ -457,7 +457,7 @@ skz() {
         source = (ROOT / "src/client.rs").read_text(encoding="utf-8")
         normalize = lambda path: re.sub(r"\{[^}]*\}", "{}", path)
         known = {normalize(route.split(" ", 1)[1]) for route in OPEN_API_ROUTES}
-        paths = re.findall(r'"[^"\n]*?(/(?:market|strategy|research|payment)/[^"\n\s]*)"', source)
+        paths = re.findall(r'"[^"\n]*?(/(?:market|strategy|research|payment|youpu)/[^"\n\s]*)"', source)
         for path in paths:
             # 两个 URL path_segments_mut 构造器使用以 / 结尾的基础前缀，非独立端点。
             if path.endswith("/"):
@@ -469,7 +469,7 @@ skz() {
         routes = {
             match.rstrip("。；,.")
             for match in re.findall(
-                r"(?:`)?((?:GET|POST|PUT|PATCH|DELETE) /(?:market|strategy|research|payment)/[^`\s，。；）]+)",
+                r"(?:`)?((?:GET|POST|PUT|PATCH|DELETE) /(?:market|strategy|research|payment|youpu)/[^`\s，。；）]+)",
                 source,
             )
         }

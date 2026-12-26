@@ -80,6 +80,13 @@
   "GET /strategy/research-stats/route-stats",
   "GET /strategy/routes/adopted",
   "GET /strategy/tasks",
+  "GET /youpu/current",
+  "GET /youpu/health",
+  "GET /youpu/history",
+  "GET /youpu/history/{id}",
+  "GET /youpu/home",
+  "GET /youpu/market",
+  "GET /youpu/ranking",
   "PATCH /research/portfolios/{code}/status",
   "PATCH /research/strategies/{code}/memo",
   "PATCH /research/strategies/{code}/status",
@@ -113,5 +120,7 @@
   "POST /strategy/tasks/poll",
   "POST /strategy/tasks/preview",
   "POST /strategy/tasks/{taskId}/retry-payment",
+  "POST /youpu/answers",
+  "POST /youpu/rounds",
   "PUT /strategy/llm-configs/{id}"
 ]

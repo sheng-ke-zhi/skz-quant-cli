@@ -68,7 +68,7 @@ fn portfolio_path(code: &str, suffix: &str) -> Result<String, Error> {
 }
 
 impl Client {
-    pub fn new(cfg: &Config, token: Token) -> Self {
+    fn agent(cfg: &Config) -> ureq::Agent {
         // http_status_as_error(false)：非 2xx 也走 Ok(resp)，好让我们自己读
         // body/header 分类错误（errorCode、Retry-After）——3.x 默认会把 4xx/5xx
         // 直接变成 Err(StatusCode(u16))，只剩状态码，body 和 header 都没了。
@@ -79,7 +79,11 @@ impl Client {
             .user_agent(USER_AGENT)
             .http_status_as_error(false)
             .build();
-        let agent: ureq::Agent = config.into();
+        config.into()
+    }
+
+    pub fn new(cfg: &Config, token: Token) -> Self {
+        let agent = Self::agent(cfg);
         Client {
             base_url: cfg.base_url.clone(),
             token,
@@ -100,6 +104,85 @@ impl Client {
             return Err(Error::ReadOnly);
         }
         Ok(())
+    }
+
+    /// 健康检查不得读取本机凭据或附带 Authorization。
+    /// `GET /youpu/health`
+    pub fn youpu_health(cfg: &Config) -> Result<serde_json::Value, Error> {
+        let agent = Self::agent(cfg);
+        crate::retry::with_retry(|| {
+            match agent.get(format!("{}/youpu/health", cfg.base_url)).call() {
+                Ok(mut resp) if resp.status().is_success() => {
+                    let body = crate::http::read_body(resp.body_mut())?;
+                    serde_json::from_str(&body)
+                        .map_err(|_| Error::Internal("有谱健康检查未返回 JSON".into()))
+                }
+                Ok(resp) => Err(parse_api_error(resp)),
+                Err(e) => Err(Error::Network(e.to_string())),
+            }
+        })
+    }
+
+    fn youpu_read(&self, path: &str, query: &[(&str, String)]) -> Result<serde_json::Value, Error> {
+        crate::retry::with_retry(|| self.get_json(path, query)).map_err(youpu_error)
+    }
+
+    /// `GET /youpu/home`
+    pub fn youpu_home(&self) -> Result<serde_json::Value, Error> {
+        self.youpu_read("/youpu/home", NO_QUERY)
+    }
+    /// `GET /youpu/current`
+    pub fn youpu_current(&self) -> Result<serde_json::Value, Error> {
+        self.youpu_read("/youpu/current", NO_QUERY)
+    }
+    pub fn youpu_analysis(&self) -> Result<serde_json::Value, Error> {
+        self.youpu_read("/youpu/current", &[("analysis", "1".into())])
+    }
+    /// `GET /youpu/history`
+    pub fn youpu_history(&self) -> Result<serde_json::Value, Error> {
+        self.youpu_read("/youpu/history", NO_QUERY)
+    }
+    /// `GET /youpu/ranking`
+    pub fn youpu_ranking(&self) -> Result<serde_json::Value, Error> {
+        self.youpu_read("/youpu/ranking", NO_QUERY)
+    }
+    /// `GET /youpu/history/{id}`
+    pub fn youpu_report(
+        &self,
+        id: &str,
+        query: &[(&str, String)],
+    ) -> Result<serde_json::Value, Error> {
+        crate::youpu::validate_id(id)?;
+        self.youpu_read(&format!("/youpu/history/{id}"), query)
+    }
+    /// `GET /youpu/market`
+    pub fn youpu_market(
+        &self,
+        code: &str,
+        id: &str,
+        index: u8,
+        symbol: &str,
+    ) -> Result<serde_json::Value, Error> {
+        self.youpu_read(
+            "/youpu/market",
+            &[
+                ("code", code.into()),
+                ("id", id.into()),
+                ("index", index.to_string()),
+                ("symbol", symbol.into()),
+                ("analysis", "1".into()),
+            ],
+        )
+    }
+    /// `POST /youpu/rounds`
+    pub fn youpu_start(&self, code: &str) -> Result<serde_json::Value, Error> {
+        self.post_json("/youpu/rounds", &serde_json::json!({"code":code}))
+            .map_err(youpu_write_error)
+    }
+    /// `POST /youpu/answers`
+    pub fn youpu_answer(&self, body: &serde_json::Value) -> Result<serde_json::Value, Error> {
+        self.post_json("/youpu/answers", body)
+            .map_err(youpu_write_error)
     }
 
     fn get_json<T: DeserializeOwned>(
@@ -1610,6 +1693,41 @@ fn parse_api_error_body(code: u16, body: &str, retry_after_ms: Option<u64>) -> E
                 retry_after_ms,
             }
         }
+    }
+}
+
+fn youpu_error(mut error: Error) -> Error {
+    if let Error::Api {
+        code,
+        title,
+        status,
+        ..
+    } = &mut error
+    {
+        match code.as_str() {
+            "INVALID_TOKEN_CLIENT" | "INSUFFICIENT_SCOPE" => {
+                title.push_str(" 请用 skz auth login 重新授权有谱权限，覆盖同名身份需 --replace。")
+            }
+            "API_NOT_AUTHORIZED" => title.push_str(" 请为该 API Key 授予所需的有谱评测接口。"),
+            _ if *status == 409 => title.push_str(" 请先查看 skz youpu current，勿重交旧答案。"),
+            _ => {}
+        }
+    }
+    error
+}
+
+// 网关超时、响应体损坏都可能发生在服务端已经交卷之后。
+fn youpu_write_error(error: Error) -> Error {
+    let verify_with = "skz youpu current";
+    match error {
+        Error::Api {
+            status: 500..=599, ..
+        }
+        | Error::Internal(_) => Error::WriteNetwork {
+            msg: "未能确认评测写入结果，若当前轮次已结束请查 skz youpu history".into(),
+            verify_with,
+        },
+        other => youpu_error(other.into_write_unknown(verify_with)),
     }
 }
 

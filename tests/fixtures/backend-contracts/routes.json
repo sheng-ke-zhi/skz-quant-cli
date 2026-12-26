@@ -907,6 +907,55 @@
     "response": "plain JSON"
   },
   {
+    "route": "GET /youpu/current",
+    "backend": "youpu",
+    "backend_path": "/internal/open/current",
+    "source": "apps/server/Program.cs",
+    "response": "plain JSON"
+  },
+  {
+    "route": "GET /youpu/health",
+    "backend": "youpu",
+    "backend_path": "/internal/open/health",
+    "source": "apps/server/Program.cs",
+    "response": "plain JSON"
+  },
+  {
+    "route": "GET /youpu/history",
+    "backend": "youpu",
+    "backend_path": "/internal/open/history",
+    "source": "apps/server/Program.cs",
+    "response": "plain JSON"
+  },
+  {
+    "route": "GET /youpu/history/{id}",
+    "backend": "youpu",
+    "backend_path": "/internal/open/history/{id}",
+    "source": "apps/server/Program.cs",
+    "response": "plain JSON"
+  },
+  {
+    "route": "GET /youpu/home",
+    "backend": "youpu",
+    "backend_path": "/internal/open/home",
+    "source": "apps/server/Program.cs",
+    "response": "plain JSON"
+  },
+  {
+    "route": "GET /youpu/market",
+    "backend": "youpu",
+    "backend_path": "/internal/open/market",
+    "source": "apps/server/Program.cs",
+    "response": "plain JSON"
+  },
+  {
+    "route": "GET /youpu/ranking",
+    "backend": "youpu",
+    "backend_path": "/internal/open/ranking",
+    "source": "apps/server/Program.cs",
+    "response": "plain JSON"
+  },
+  {
     "route": "PATCH /research/portfolios/{code}/status",
     "backend": "user-research-backend",
     "backend_path": "/api/portfolios/{code}/status",
@@ -1197,6 +1246,20 @@
     "backend": "skz-backend",
     "source": "ResearchTaskEndpoints.cs",
     "response": "204 without JSON body"
+  },
+  {
+    "route": "POST /youpu/answers",
+    "backend": "youpu",
+    "backend_path": "/internal/open/answers",
+    "source": "apps/server/Program.cs",
+    "response": "plain JSON"
+  },
+  {
+    "route": "POST /youpu/rounds",
+    "backend": "youpu",
+    "backend_path": "/internal/open/rounds",
+    "source": "apps/server/Program.cs",
+    "response": "plain JSON"
   },
   {
     "route": "PUT /strategy/llm-configs/{id}",
