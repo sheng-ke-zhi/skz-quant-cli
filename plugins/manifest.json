@@ -20,22 +20,23 @@
     "skz-portfolio",
     "skz-wallet",
     "skz-openapi",
-    "skz-auto-research"
+    "skz-auto-research",
+    "skz-youpu"
   ],
   "files": [
     {
       "path": "claude/.claude-plugin/marketplace.json",
-      "sha256": "c60012f1be1a7d06f3b4f177b60b00c36ed6f14222122b63f946e19f4352c81f",
+      "sha256": "8c035222f2b0ffd5685cc019901891b2ed5a9307c0d32e3144c899f39075a7be",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/.claude-plugin/plugin.json",
-      "sha256": "0efd4d67a913db5de4b8d4dc94eb12ffcb27912bf9e8661cdb1ab18b49ac8531",
+      "sha256": "f43365afffdecb6b8c5415e785afe658eecd16d2a62ae0a325383708205d7068",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-auto-research/SKILL.md",
-      "sha256": "fb011385cdd109b86441bf3feb4ee4df8a25c343f1a510ad221d6a60bd0a2ebb",
+      "sha256": "1c445e2217cb3d69994586039e4d931ac7876649ac07431b213577657db917aa",
       "mode": 420
     },
     {
@@ -65,7 +66,7 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-auto-research/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -85,7 +86,7 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-auto-research/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -100,17 +101,17 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-auto-research/scripts/pipeline.py",
-      "sha256": "723fda6c2879d155cbf7fd8606701ca3e48041df7e64d60c409a071608a92154",
+      "sha256": "a23f57d02b4030535342cbb1ef1a647e5aa36e9714e7fa5a63bfdf20e3992daa",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-auto-research/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-auto-research/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -120,17 +121,17 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-auto-research/scripts/test_pipeline.py",
-      "sha256": "8c3c8d746645f519aec2229adda0767f47a7f4546b8ed5386c109492b141eb23",
+      "sha256": "847e56ea0d30fbe87e357c6a43f1f312af49bb3204335c08ec396cdd47140f0c",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-auto-research/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-auto-research/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -160,12 +161,12 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-candidate/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-candidate/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -175,22 +176,22 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-candidate/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-candidate/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-candidate/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-candidate/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -220,12 +221,12 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-problem/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-problem/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -235,22 +236,22 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-problem/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-problem/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-problem/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-problem/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -280,12 +281,12 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-route/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-route/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -295,12 +296,12 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-route/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-route/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -310,12 +311,12 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-route/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-create-route/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -345,12 +346,12 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-factor/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-factor/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -360,27 +361,27 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-factor/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-factor/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-factor/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-factor/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-guide/SKILL.md",
-      "sha256": "1eaf1227f6881609d38db0e0873e48df01ff485447a86df9a8fa794db5b5d612",
+      "sha256": "1e21ae5f0a60b8e470c02b2c25842536a78f2b1d79f837c2c74154cc2745ca79",
       "mode": 420
     },
     {
@@ -405,12 +406,12 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-guide/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-guide/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -420,27 +421,27 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-guide/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-guide/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-guide/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-guide/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-openapi/SKILL.md",
-      "sha256": "7345aa557e4e42b1a96029275663550e693dcb8aa0517d030c0819ef5089e5a0",
+      "sha256": "7167daba711ff87f2505f83b3ae42fddd42a88b8385f09de0ce1e15179b15525",
       "mode": 420
     },
     {
@@ -500,7 +501,7 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-openapi/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -650,7 +651,7 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-openapi/references/research/get-portfolios-code-position-risk.md",
-      "sha256": "8090ac176acf6745c8f6d3d8ff230f3fd297acde0fd05b20a4c5a44cf506a1db",
+      "sha256": "ae06fe48993c1cde9cd3d5ccb16ad3a3abe4c6d924758743b023fc612488799c",
       "mode": 420
     },
     {
@@ -1064,8 +1065,53 @@
       "mode": 420
     },
     {
+      "path": "claude/plugins/skz/skills/skz-openapi/references/youpu/answers.md",
+      "sha256": "64ce4c4ef5be923bd9b4801870333dfd32331fb9962be64b16f3f2310f1e5bb8",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-openapi/references/youpu/current.md",
+      "sha256": "1b32370be999551f1557cd15d0de20263d913304ba8f0b8b1e5705ffabd5099b",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-openapi/references/youpu/history.md",
+      "sha256": "b3390d4c1d97e0a3ac469397f519330fde0517e408c349ae8fab9561c4272923",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-openapi/references/youpu/home.md",
+      "sha256": "6f53dff0d51de789d0a8261d4cbdb7f191b22d5fc9475c1fa225f8375d353c5a",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-openapi/references/youpu/market.md",
+      "sha256": "42c3ca4ffd5f72a482d4d26b78a8a4a6eb35bf70c29f6cc22959ca0e16ee64ca",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-openapi/references/youpu/ranking.md",
+      "sha256": "18fa12990a7f3d2d5cc51db2d5a8bd40bba0ac3d681ef9a4444c6b58eb626298",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-openapi/references/youpu/report.md",
+      "sha256": "375bbaea4453e8cd9785b2ceb5f6ddf71162cf6f418aef5a2b9c9cd8e206cc86",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-openapi/references/youpu/rounds.md",
+      "sha256": "52c27abb136e731d555e4372065eb7c11744950640497e63ecfff937527a8f63",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-openapi/references/youpu-health.md",
+      "sha256": "f8a6e8800fc9dfd2495cd01a4e39a3774dbee869f1915b1e6e8f5ba438216887",
+      "mode": 420
+    },
+    {
       "path": "claude/plugins/skz/skills/skz-openapi/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -1075,27 +1121,27 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-openapi/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-openapi/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-openapi/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-openapi/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-portfolio/SKILL.md",
-      "sha256": "6d4f0d2dd34beaddf20c62b7847c886d662d0681f62f3fc00bb01f16c689dff6",
+      "sha256": "442c69faff2aa7e0ff10c855ca19425dd0b41733630dcc62b1860e286496acf7",
       "mode": 420
     },
     {
@@ -1125,12 +1171,12 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-portfolio/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-portfolio/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -1140,22 +1186,22 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-portfolio/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-portfolio/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-portfolio/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-portfolio/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -1185,12 +1231,12 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-strategy/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-strategy/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -1200,22 +1246,22 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-strategy/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-strategy/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-strategy/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-strategy/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -1245,12 +1291,12 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-wallet/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "claude/plugins/skz/skills/skz-wallet/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -1260,22 +1306,87 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-wallet/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-wallet/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-wallet/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "claude/plugins/skz/skills/skz-wallet/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
+      "mode": 493
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/SKILL.md",
+      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/agents/openai.yaml",
+      "sha256": "4127b9d19e1d817e6228efbbe7efff6df469f75a3a5a20bd7f5138e250012f81",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/references/billing.md",
+      "sha256": "e41ae4459541f3463433afceeb26357c3a7783af86ecd422d8a6e639bf15cddb",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/references/communication.md",
+      "sha256": "fbe9e83ec98d070349b5c385d5c9eee164bb42cb4e6505b690665d111d7b1092",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/references/exploration-coverage.md",
+      "sha256": "65dfe3d5d60ba45adae3f300a40ec152fb43eb2abe7416ad8b9b15b848cc136f",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/references/operating-contract.md",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/references/runner.md",
+      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "mode": 420
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/scripts/_skz_common.py",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
+      "mode": 493
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/scripts/check_skz.py",
+      "sha256": "4d8251fcafa5aa97f45b312a2c65e530b3897617df3a7e54a2a0a6b84651360a",
+      "mode": 493
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/scripts/preflight.py",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
+      "mode": 493
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/scripts/resume.py",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
+      "mode": 493
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/scripts/validate_plan.py",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
+      "mode": 493
+    },
+    {
+      "path": "claude/plugins/skz/skills/skz-youpu/scripts/verify_write.py",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -1285,12 +1396,12 @@
     },
     {
       "path": "codex/plugins/skz/.codex-plugin/plugin.json",
-      "sha256": "6650d5fe8297861f406c046ee271bca24c9dd212f48412fde5c877509f06413c",
+      "sha256": "6f951f603baeedfd250342984ae2ef7b3369f82bf44fd4afa6e83a14be329056",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-auto-research/SKILL.md",
-      "sha256": "fb011385cdd109b86441bf3feb4ee4df8a25c343f1a510ad221d6a60bd0a2ebb",
+      "sha256": "1c445e2217cb3d69994586039e4d931ac7876649ac07431b213577657db917aa",
       "mode": 420
     },
     {
@@ -1320,7 +1431,7 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-auto-research/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -1340,7 +1451,7 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-auto-research/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -1355,17 +1466,17 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-auto-research/scripts/pipeline.py",
-      "sha256": "723fda6c2879d155cbf7fd8606701ca3e48041df7e64d60c409a071608a92154",
+      "sha256": "a23f57d02b4030535342cbb1ef1a647e5aa36e9714e7fa5a63bfdf20e3992daa",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-auto-research/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-auto-research/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -1375,17 +1486,17 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-auto-research/scripts/test_pipeline.py",
-      "sha256": "8c3c8d746645f519aec2229adda0767f47a7f4546b8ed5386c109492b141eb23",
+      "sha256": "847e56ea0d30fbe87e357c6a43f1f312af49bb3204335c08ec396cdd47140f0c",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-auto-research/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-auto-research/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -1415,12 +1526,12 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-candidate/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-candidate/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -1430,22 +1541,22 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-candidate/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-candidate/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-candidate/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-candidate/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -1475,12 +1586,12 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-problem/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-problem/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -1490,22 +1601,22 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-problem/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-problem/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-problem/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-problem/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -1535,12 +1646,12 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-route/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-route/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -1550,12 +1661,12 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-route/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-route/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -1565,12 +1676,12 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-route/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-create-route/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -1600,12 +1711,12 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-factor/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-factor/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -1615,27 +1726,27 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-factor/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-factor/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-factor/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-factor/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-guide/SKILL.md",
-      "sha256": "1eaf1227f6881609d38db0e0873e48df01ff485447a86df9a8fa794db5b5d612",
+      "sha256": "1e21ae5f0a60b8e470c02b2c25842536a78f2b1d79f837c2c74154cc2745ca79",
       "mode": 420
     },
     {
@@ -1660,12 +1771,12 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-guide/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-guide/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -1675,27 +1786,27 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-guide/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-guide/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-guide/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-guide/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-openapi/SKILL.md",
-      "sha256": "7345aa557e4e42b1a96029275663550e693dcb8aa0517d030c0819ef5089e5a0",
+      "sha256": "7167daba711ff87f2505f83b3ae42fddd42a88b8385f09de0ce1e15179b15525",
       "mode": 420
     },
     {
@@ -1755,7 +1866,7 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-openapi/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -1905,7 +2016,7 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-openapi/references/research/get-portfolios-code-position-risk.md",
-      "sha256": "8090ac176acf6745c8f6d3d8ff230f3fd297acde0fd05b20a4c5a44cf506a1db",
+      "sha256": "ae06fe48993c1cde9cd3d5ccb16ad3a3abe4c6d924758743b023fc612488799c",
       "mode": 420
     },
     {
@@ -2319,8 +2430,53 @@
       "mode": 420
     },
     {
+      "path": "codex/plugins/skz/skills/skz-openapi/references/youpu/answers.md",
+      "sha256": "64ce4c4ef5be923bd9b4801870333dfd32331fb9962be64b16f3f2310f1e5bb8",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-openapi/references/youpu/current.md",
+      "sha256": "1b32370be999551f1557cd15d0de20263d913304ba8f0b8b1e5705ffabd5099b",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-openapi/references/youpu/history.md",
+      "sha256": "b3390d4c1d97e0a3ac469397f519330fde0517e408c349ae8fab9561c4272923",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-openapi/references/youpu/home.md",
+      "sha256": "6f53dff0d51de789d0a8261d4cbdb7f191b22d5fc9475c1fa225f8375d353c5a",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-openapi/references/youpu/market.md",
+      "sha256": "42c3ca4ffd5f72a482d4d26b78a8a4a6eb35bf70c29f6cc22959ca0e16ee64ca",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-openapi/references/youpu/ranking.md",
+      "sha256": "18fa12990a7f3d2d5cc51db2d5a8bd40bba0ac3d681ef9a4444c6b58eb626298",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-openapi/references/youpu/report.md",
+      "sha256": "375bbaea4453e8cd9785b2ceb5f6ddf71162cf6f418aef5a2b9c9cd8e206cc86",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-openapi/references/youpu/rounds.md",
+      "sha256": "52c27abb136e731d555e4372065eb7c11744950640497e63ecfff937527a8f63",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-openapi/references/youpu-health.md",
+      "sha256": "f8a6e8800fc9dfd2495cd01a4e39a3774dbee869f1915b1e6e8f5ba438216887",
+      "mode": 420
+    },
+    {
       "path": "codex/plugins/skz/skills/skz-openapi/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -2330,27 +2486,27 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-openapi/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-openapi/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-openapi/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-openapi/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-portfolio/SKILL.md",
-      "sha256": "6d4f0d2dd34beaddf20c62b7847c886d662d0681f62f3fc00bb01f16c689dff6",
+      "sha256": "442c69faff2aa7e0ff10c855ca19425dd0b41733630dcc62b1860e286496acf7",
       "mode": 420
     },
     {
@@ -2380,12 +2536,12 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-portfolio/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-portfolio/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -2395,22 +2551,22 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-portfolio/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-portfolio/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-portfolio/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-portfolio/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -2440,12 +2596,12 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-strategy/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-strategy/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -2455,22 +2611,22 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-strategy/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-strategy/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-strategy/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-strategy/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -2500,12 +2656,12 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-wallet/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "codex/plugins/skz/skills/skz-wallet/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -2515,37 +2671,102 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-wallet/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-wallet/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-wallet/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "codex/plugins/skz/skills/skz-wallet/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
+      "mode": 493
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/SKILL.md",
+      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/agents/openai.yaml",
+      "sha256": "4127b9d19e1d817e6228efbbe7efff6df469f75a3a5a20bd7f5138e250012f81",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/references/billing.md",
+      "sha256": "e41ae4459541f3463433afceeb26357c3a7783af86ecd422d8a6e639bf15cddb",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/references/communication.md",
+      "sha256": "fbe9e83ec98d070349b5c385d5c9eee164bb42cb4e6505b690665d111d7b1092",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/references/exploration-coverage.md",
+      "sha256": "65dfe3d5d60ba45adae3f300a40ec152fb43eb2abe7416ad8b9b15b848cc136f",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/references/operating-contract.md",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/references/runner.md",
+      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "mode": 420
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/scripts/_skz_common.py",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
+      "mode": 493
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/scripts/check_skz.py",
+      "sha256": "4d8251fcafa5aa97f45b312a2c65e530b3897617df3a7e54a2a0a6b84651360a",
+      "mode": 493
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/scripts/preflight.py",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
+      "mode": 493
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/scripts/resume.py",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
+      "mode": 493
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/scripts/validate_plan.py",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
+      "mode": 493
+    },
+    {
+      "path": "codex/plugins/skz/skills/skz-youpu/scripts/verify_write.py",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "openclaw/.claude-plugin/marketplace.json",
-      "sha256": "c60012f1be1a7d06f3b4f177b60b00c36ed6f14222122b63f946e19f4352c81f",
+      "sha256": "8c035222f2b0ffd5685cc019901891b2ed5a9307c0d32e3144c899f39075a7be",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/.claude-plugin/plugin.json",
-      "sha256": "0efd4d67a913db5de4b8d4dc94eb12ffcb27912bf9e8661cdb1ab18b49ac8531",
+      "sha256": "f43365afffdecb6b8c5415e785afe658eecd16d2a62ae0a325383708205d7068",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-auto-research/SKILL.md",
-      "sha256": "fb011385cdd109b86441bf3feb4ee4df8a25c343f1a510ad221d6a60bd0a2ebb",
+      "sha256": "1c445e2217cb3d69994586039e4d931ac7876649ac07431b213577657db917aa",
       "mode": 420
     },
     {
@@ -2575,7 +2796,7 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-auto-research/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -2595,7 +2816,7 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-auto-research/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -2610,17 +2831,17 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-auto-research/scripts/pipeline.py",
-      "sha256": "723fda6c2879d155cbf7fd8606701ca3e48041df7e64d60c409a071608a92154",
+      "sha256": "a23f57d02b4030535342cbb1ef1a647e5aa36e9714e7fa5a63bfdf20e3992daa",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-auto-research/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-auto-research/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -2630,17 +2851,17 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-auto-research/scripts/test_pipeline.py",
-      "sha256": "8c3c8d746645f519aec2229adda0767f47a7f4546b8ed5386c109492b141eb23",
+      "sha256": "847e56ea0d30fbe87e357c6a43f1f312af49bb3204335c08ec396cdd47140f0c",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-auto-research/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-auto-research/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -2670,12 +2891,12 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-candidate/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-candidate/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -2685,22 +2906,22 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-candidate/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-candidate/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-candidate/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-candidate/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -2730,12 +2951,12 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-problem/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-problem/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -2745,22 +2966,22 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-problem/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-problem/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-problem/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-problem/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -2790,12 +3011,12 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-route/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-route/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -2805,12 +3026,12 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-route/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-route/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -2820,12 +3041,12 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-route/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-create-route/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -2855,12 +3076,12 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-factor/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-factor/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -2870,27 +3091,27 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-factor/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-factor/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-factor/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-factor/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-guide/SKILL.md",
-      "sha256": "1eaf1227f6881609d38db0e0873e48df01ff485447a86df9a8fa794db5b5d612",
+      "sha256": "1e21ae5f0a60b8e470c02b2c25842536a78f2b1d79f837c2c74154cc2745ca79",
       "mode": 420
     },
     {
@@ -2915,12 +3136,12 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-guide/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-guide/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -2930,27 +3151,27 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-guide/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-guide/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-guide/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-guide/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-openapi/SKILL.md",
-      "sha256": "7345aa557e4e42b1a96029275663550e693dcb8aa0517d030c0819ef5089e5a0",
+      "sha256": "7167daba711ff87f2505f83b3ae42fddd42a88b8385f09de0ce1e15179b15525",
       "mode": 420
     },
     {
@@ -3010,7 +3231,7 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-openapi/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -3160,7 +3381,7 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-openapi/references/research/get-portfolios-code-position-risk.md",
-      "sha256": "8090ac176acf6745c8f6d3d8ff230f3fd297acde0fd05b20a4c5a44cf506a1db",
+      "sha256": "ae06fe48993c1cde9cd3d5ccb16ad3a3abe4c6d924758743b023fc612488799c",
       "mode": 420
     },
     {
@@ -3574,8 +3795,53 @@
       "mode": 420
     },
     {
+      "path": "openclaw/plugins/skz/skills/skz-openapi/references/youpu/answers.md",
+      "sha256": "64ce4c4ef5be923bd9b4801870333dfd32331fb9962be64b16f3f2310f1e5bb8",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-openapi/references/youpu/current.md",
+      "sha256": "1b32370be999551f1557cd15d0de20263d913304ba8f0b8b1e5705ffabd5099b",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-openapi/references/youpu/history.md",
+      "sha256": "b3390d4c1d97e0a3ac469397f519330fde0517e408c349ae8fab9561c4272923",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-openapi/references/youpu/home.md",
+      "sha256": "6f53dff0d51de789d0a8261d4cbdb7f191b22d5fc9475c1fa225f8375d353c5a",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-openapi/references/youpu/market.md",
+      "sha256": "42c3ca4ffd5f72a482d4d26b78a8a4a6eb35bf70c29f6cc22959ca0e16ee64ca",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-openapi/references/youpu/ranking.md",
+      "sha256": "18fa12990a7f3d2d5cc51db2d5a8bd40bba0ac3d681ef9a4444c6b58eb626298",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-openapi/references/youpu/report.md",
+      "sha256": "375bbaea4453e8cd9785b2ceb5f6ddf71162cf6f418aef5a2b9c9cd8e206cc86",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-openapi/references/youpu/rounds.md",
+      "sha256": "52c27abb136e731d555e4372065eb7c11744950640497e63ecfff937527a8f63",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-openapi/references/youpu-health.md",
+      "sha256": "f8a6e8800fc9dfd2495cd01a4e39a3774dbee869f1915b1e6e8f5ba438216887",
+      "mode": 420
+    },
+    {
       "path": "openclaw/plugins/skz/skills/skz-openapi/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -3585,27 +3851,27 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-openapi/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-openapi/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-openapi/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-openapi/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-portfolio/SKILL.md",
-      "sha256": "6d4f0d2dd34beaddf20c62b7847c886d662d0681f62f3fc00bb01f16c689dff6",
+      "sha256": "442c69faff2aa7e0ff10c855ca19425dd0b41733630dcc62b1860e286496acf7",
       "mode": 420
     },
     {
@@ -3635,12 +3901,12 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-portfolio/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-portfolio/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -3650,22 +3916,22 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-portfolio/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-portfolio/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-portfolio/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-portfolio/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -3695,12 +3961,12 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-strategy/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-strategy/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -3710,22 +3976,22 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-strategy/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-strategy/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-strategy/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-strategy/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -3755,12 +4021,12 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-wallet/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-wallet/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -3770,37 +4036,102 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-wallet/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-wallet/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-wallet/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-wallet/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
+      "mode": 493
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/SKILL.md",
+      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/agents/openai.yaml",
+      "sha256": "4127b9d19e1d817e6228efbbe7efff6df469f75a3a5a20bd7f5138e250012f81",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/references/billing.md",
+      "sha256": "e41ae4459541f3463433afceeb26357c3a7783af86ecd422d8a6e639bf15cddb",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/references/communication.md",
+      "sha256": "fbe9e83ec98d070349b5c385d5c9eee164bb42cb4e6505b690665d111d7b1092",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/references/exploration-coverage.md",
+      "sha256": "65dfe3d5d60ba45adae3f300a40ec152fb43eb2abe7416ad8b9b15b848cc136f",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/references/operating-contract.md",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/references/runner.md",
+      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "mode": 420
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/scripts/_skz_common.py",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
+      "mode": 493
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/scripts/check_skz.py",
+      "sha256": "4d8251fcafa5aa97f45b312a2c65e530b3897617df3a7e54a2a0a6b84651360a",
+      "mode": 493
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/scripts/preflight.py",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
+      "mode": 493
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/scripts/resume.py",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
+      "mode": 493
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/scripts/validate_plan.py",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
+      "mode": 493
+    },
+    {
+      "path": "openclaw/plugins/skz/skills/skz-youpu/scripts/verify_write.py",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/__init__.py",
-      "sha256": "56ee24240a6005560e448a45762b4574e6652fcb28598db862a3670616b08ea2",
+      "sha256": "5654e7323f8be84532d9e4295b217c98340d0e0bed6f1d176a6c267a69663d54",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/plugin.yaml",
-      "sha256": "933319b2c4b2c168823607f3f20d2647e9095cca21145e846f17c9b7babc7b7b",
+      "sha256": "bb3f74b9e5067d6bcdc04dd18cb662a27f80c0f3b678acbef8fae18469eab8b3",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-auto-research/SKILL.md",
-      "sha256": "fb011385cdd109b86441bf3feb4ee4df8a25c343f1a510ad221d6a60bd0a2ebb",
+      "sha256": "1c445e2217cb3d69994586039e4d931ac7876649ac07431b213577657db917aa",
       "mode": 420
     },
     {
@@ -3830,7 +4161,7 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-auto-research/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -3850,7 +4181,7 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-auto-research/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -3865,17 +4196,17 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-auto-research/scripts/pipeline.py",
-      "sha256": "723fda6c2879d155cbf7fd8606701ca3e48041df7e64d60c409a071608a92154",
+      "sha256": "a23f57d02b4030535342cbb1ef1a647e5aa36e9714e7fa5a63bfdf20e3992daa",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-auto-research/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-auto-research/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -3885,17 +4216,17 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-auto-research/scripts/test_pipeline.py",
-      "sha256": "8c3c8d746645f519aec2229adda0767f47a7f4546b8ed5386c109492b141eb23",
+      "sha256": "847e56ea0d30fbe87e357c6a43f1f312af49bb3204335c08ec396cdd47140f0c",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-auto-research/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-auto-research/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -3925,12 +4256,12 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-candidate/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-candidate/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -3940,22 +4271,22 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-candidate/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-candidate/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-candidate/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-candidate/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -3985,12 +4316,12 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-problem/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-problem/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -4000,22 +4331,22 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-problem/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-problem/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-problem/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-problem/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -4045,12 +4376,12 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-route/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-route/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -4060,12 +4391,12 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-route/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-route/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -4075,12 +4406,12 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-route/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-create-route/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -4110,12 +4441,12 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-factor/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-factor/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -4125,27 +4456,27 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-factor/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-factor/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-factor/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-factor/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-guide/SKILL.md",
-      "sha256": "1eaf1227f6881609d38db0e0873e48df01ff485447a86df9a8fa794db5b5d612",
+      "sha256": "1e21ae5f0a60b8e470c02b2c25842536a78f2b1d79f837c2c74154cc2745ca79",
       "mode": 420
     },
     {
@@ -4170,12 +4501,12 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-guide/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-guide/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -4185,27 +4516,27 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-guide/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-guide/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-guide/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-guide/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-openapi/SKILL.md",
-      "sha256": "7345aa557e4e42b1a96029275663550e693dcb8aa0517d030c0819ef5089e5a0",
+      "sha256": "7167daba711ff87f2505f83b3ae42fddd42a88b8385f09de0ce1e15179b15525",
       "mode": 420
     },
     {
@@ -4265,7 +4596,7 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-openapi/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -4415,7 +4746,7 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-openapi/references/research/get-portfolios-code-position-risk.md",
-      "sha256": "8090ac176acf6745c8f6d3d8ff230f3fd297acde0fd05b20a4c5a44cf506a1db",
+      "sha256": "ae06fe48993c1cde9cd3d5ccb16ad3a3abe4c6d924758743b023fc612488799c",
       "mode": 420
     },
     {
@@ -4829,8 +5160,53 @@
       "mode": 420
     },
     {
+      "path": "hermes/plugins/skz/skills/skz-openapi/references/youpu/answers.md",
+      "sha256": "64ce4c4ef5be923bd9b4801870333dfd32331fb9962be64b16f3f2310f1e5bb8",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-openapi/references/youpu/current.md",
+      "sha256": "1b32370be999551f1557cd15d0de20263d913304ba8f0b8b1e5705ffabd5099b",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-openapi/references/youpu/history.md",
+      "sha256": "b3390d4c1d97e0a3ac469397f519330fde0517e408c349ae8fab9561c4272923",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-openapi/references/youpu/home.md",
+      "sha256": "6f53dff0d51de789d0a8261d4cbdb7f191b22d5fc9475c1fa225f8375d353c5a",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-openapi/references/youpu/market.md",
+      "sha256": "42c3ca4ffd5f72a482d4d26b78a8a4a6eb35bf70c29f6cc22959ca0e16ee64ca",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-openapi/references/youpu/ranking.md",
+      "sha256": "18fa12990a7f3d2d5cc51db2d5a8bd40bba0ac3d681ef9a4444c6b58eb626298",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-openapi/references/youpu/report.md",
+      "sha256": "375bbaea4453e8cd9785b2ceb5f6ddf71162cf6f418aef5a2b9c9cd8e206cc86",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-openapi/references/youpu/rounds.md",
+      "sha256": "52c27abb136e731d555e4372065eb7c11744950640497e63ecfff937527a8f63",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-openapi/references/youpu-health.md",
+      "sha256": "f8a6e8800fc9dfd2495cd01a4e39a3774dbee869f1915b1e6e8f5ba438216887",
+      "mode": 420
+    },
+    {
       "path": "hermes/plugins/skz/skills/skz-openapi/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -4840,27 +5216,27 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-openapi/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-openapi/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-openapi/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-openapi/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-portfolio/SKILL.md",
-      "sha256": "6d4f0d2dd34beaddf20c62b7847c886d662d0681f62f3fc00bb01f16c689dff6",
+      "sha256": "442c69faff2aa7e0ff10c855ca19425dd0b41733630dcc62b1860e286496acf7",
       "mode": 420
     },
     {
@@ -4890,12 +5266,12 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-portfolio/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-portfolio/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -4905,22 +5281,22 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-portfolio/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-portfolio/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-portfolio/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-portfolio/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -4950,12 +5326,12 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-strategy/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-strategy/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -4965,22 +5341,22 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-strategy/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-strategy/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-strategy/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-strategy/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -5010,12 +5386,12 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-wallet/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "hermes/plugins/skz/skills/skz-wallet/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -5025,27 +5401,92 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-wallet/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-wallet/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-wallet/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "hermes/plugins/skz/skills/skz-wallet/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
+      "mode": 493
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/SKILL.md",
+      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/agents/openai.yaml",
+      "sha256": "4127b9d19e1d817e6228efbbe7efff6df469f75a3a5a20bd7f5138e250012f81",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/references/billing.md",
+      "sha256": "e41ae4459541f3463433afceeb26357c3a7783af86ecd422d8a6e639bf15cddb",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/references/communication.md",
+      "sha256": "fbe9e83ec98d070349b5c385d5c9eee164bb42cb4e6505b690665d111d7b1092",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/references/exploration-coverage.md",
+      "sha256": "65dfe3d5d60ba45adae3f300a40ec152fb43eb2abe7416ad8b9b15b848cc136f",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/references/operating-contract.md",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/references/runner.md",
+      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "mode": 420
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/scripts/_skz_common.py",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
+      "mode": 493
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/scripts/check_skz.py",
+      "sha256": "4d8251fcafa5aa97f45b312a2c65e530b3897617df3a7e54a2a0a6b84651360a",
+      "mode": 493
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/scripts/preflight.py",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
+      "mode": 493
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/scripts/resume.py",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
+      "mode": 493
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/scripts/validate_plan.py",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
+      "mode": 493
+    },
+    {
+      "path": "hermes/plugins/skz/skills/skz-youpu/scripts/verify_write.py",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-auto-research/SKILL.md",
-      "sha256": "fb011385cdd109b86441bf3feb4ee4df8a25c343f1a510ad221d6a60bd0a2ebb",
+      "sha256": "1c445e2217cb3d69994586039e4d931ac7876649ac07431b213577657db917aa",
       "mode": 420
     },
     {
@@ -5075,7 +5516,7 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-auto-research/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -5095,7 +5536,7 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-auto-research/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -5110,17 +5551,17 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-auto-research/scripts/pipeline.py",
-      "sha256": "723fda6c2879d155cbf7fd8606701ca3e48041df7e64d60c409a071608a92154",
+      "sha256": "a23f57d02b4030535342cbb1ef1a647e5aa36e9714e7fa5a63bfdf20e3992daa",
       "mode": 420
     },
     {
       "path": "dsh/plugins/skz/skills/skz-auto-research/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-auto-research/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -5130,17 +5571,17 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-auto-research/scripts/test_pipeline.py",
-      "sha256": "8c3c8d746645f519aec2229adda0767f47a7f4546b8ed5386c109492b141eb23",
+      "sha256": "847e56ea0d30fbe87e357c6a43f1f312af49bb3204335c08ec396cdd47140f0c",
       "mode": 420
     },
     {
       "path": "dsh/plugins/skz/skills/skz-auto-research/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-auto-research/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -5170,12 +5611,12 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-candidate/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "dsh/plugins/skz/skills/skz-candidate/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -5185,22 +5626,22 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-candidate/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-candidate/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-candidate/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-candidate/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -5230,12 +5671,12 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-problem/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-problem/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -5245,22 +5686,22 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-problem/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-problem/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-problem/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-problem/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -5290,12 +5731,12 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-route/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-route/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -5305,12 +5746,12 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-route/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-route/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -5320,12 +5761,12 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-route/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-create-route/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -5355,12 +5796,12 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-factor/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "dsh/plugins/skz/skills/skz-factor/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -5370,27 +5811,27 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-factor/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-factor/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-factor/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-factor/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-guide/SKILL.md",
-      "sha256": "1eaf1227f6881609d38db0e0873e48df01ff485447a86df9a8fa794db5b5d612",
+      "sha256": "1e21ae5f0a60b8e470c02b2c25842536a78f2b1d79f837c2c74154cc2745ca79",
       "mode": 420
     },
     {
@@ -5415,12 +5856,12 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-guide/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "dsh/plugins/skz/skills/skz-guide/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -5430,27 +5871,27 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-guide/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-guide/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-guide/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-guide/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-openapi/SKILL.md",
-      "sha256": "7345aa557e4e42b1a96029275663550e693dcb8aa0517d030c0819ef5089e5a0",
+      "sha256": "7167daba711ff87f2505f83b3ae42fddd42a88b8385f09de0ce1e15179b15525",
       "mode": 420
     },
     {
@@ -5510,7 +5951,7 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-openapi/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -5660,7 +6101,7 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-openapi/references/research/get-portfolios-code-position-risk.md",
-      "sha256": "8090ac176acf6745c8f6d3d8ff230f3fd297acde0fd05b20a4c5a44cf506a1db",
+      "sha256": "ae06fe48993c1cde9cd3d5ccb16ad3a3abe4c6d924758743b023fc612488799c",
       "mode": 420
     },
     {
@@ -6074,8 +6515,53 @@
       "mode": 420
     },
     {
+      "path": "dsh/plugins/skz/skills/skz-openapi/references/youpu/answers.md",
+      "sha256": "64ce4c4ef5be923bd9b4801870333dfd32331fb9962be64b16f3f2310f1e5bb8",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-openapi/references/youpu/current.md",
+      "sha256": "1b32370be999551f1557cd15d0de20263d913304ba8f0b8b1e5705ffabd5099b",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-openapi/references/youpu/history.md",
+      "sha256": "b3390d4c1d97e0a3ac469397f519330fde0517e408c349ae8fab9561c4272923",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-openapi/references/youpu/home.md",
+      "sha256": "6f53dff0d51de789d0a8261d4cbdb7f191b22d5fc9475c1fa225f8375d353c5a",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-openapi/references/youpu/market.md",
+      "sha256": "42c3ca4ffd5f72a482d4d26b78a8a4a6eb35bf70c29f6cc22959ca0e16ee64ca",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-openapi/references/youpu/ranking.md",
+      "sha256": "18fa12990a7f3d2d5cc51db2d5a8bd40bba0ac3d681ef9a4444c6b58eb626298",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-openapi/references/youpu/report.md",
+      "sha256": "375bbaea4453e8cd9785b2ceb5f6ddf71162cf6f418aef5a2b9c9cd8e206cc86",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-openapi/references/youpu/rounds.md",
+      "sha256": "52c27abb136e731d555e4372065eb7c11744950640497e63ecfff937527a8f63",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-openapi/references/youpu-health.md",
+      "sha256": "f8a6e8800fc9dfd2495cd01a4e39a3774dbee869f1915b1e6e8f5ba438216887",
+      "mode": 420
+    },
+    {
       "path": "dsh/plugins/skz/skills/skz-openapi/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -6085,27 +6571,27 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-openapi/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-openapi/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-openapi/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-openapi/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-portfolio/SKILL.md",
-      "sha256": "6d4f0d2dd34beaddf20c62b7847c886d662d0681f62f3fc00bb01f16c689dff6",
+      "sha256": "442c69faff2aa7e0ff10c855ca19425dd0b41733630dcc62b1860e286496acf7",
       "mode": 420
     },
     {
@@ -6135,12 +6621,12 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-portfolio/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "dsh/plugins/skz/skills/skz-portfolio/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -6150,22 +6636,22 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-portfolio/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-portfolio/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-portfolio/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-portfolio/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -6195,12 +6681,12 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-strategy/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "dsh/plugins/skz/skills/skz-strategy/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -6210,22 +6696,22 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-strategy/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-strategy/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-strategy/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-strategy/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -6255,12 +6741,12 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-wallet/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "dsh/plugins/skz/skills/skz-wallet/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -6270,37 +6756,102 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-wallet/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-wallet/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-wallet/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "dsh/plugins/skz/skills/skz-wallet/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
+      "mode": 493
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/SKILL.md",
+      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/agents/openai.yaml",
+      "sha256": "4127b9d19e1d817e6228efbbe7efff6df469f75a3a5a20bd7f5138e250012f81",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/references/billing.md",
+      "sha256": "e41ae4459541f3463433afceeb26357c3a7783af86ecd422d8a6e639bf15cddb",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/references/communication.md",
+      "sha256": "fbe9e83ec98d070349b5c385d5c9eee164bb42cb4e6505b690665d111d7b1092",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/references/exploration-coverage.md",
+      "sha256": "65dfe3d5d60ba45adae3f300a40ec152fb43eb2abe7416ad8b9b15b848cc136f",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/references/operating-contract.md",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/references/runner.md",
+      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "mode": 420
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/scripts/_skz_common.py",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
+      "mode": 493
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/scripts/check_skz.py",
+      "sha256": "4d8251fcafa5aa97f45b312a2c65e530b3897617df3a7e54a2a0a6b84651360a",
+      "mode": 493
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/scripts/preflight.py",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
+      "mode": 493
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/scripts/resume.py",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
+      "mode": 493
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/scripts/validate_plan.py",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
+      "mode": 493
+    },
+    {
+      "path": "dsh/plugins/skz/skills/skz-youpu/scripts/verify_write.py",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "workbuddy/.codebuddy-plugin/marketplace.json",
-      "sha256": "c60012f1be1a7d06f3b4f177b60b00c36ed6f14222122b63f946e19f4352c81f",
+      "sha256": "8c035222f2b0ffd5685cc019901891b2ed5a9307c0d32e3144c899f39075a7be",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/.codebuddy-plugin/plugin.json",
-      "sha256": "0efd4d67a913db5de4b8d4dc94eb12ffcb27912bf9e8661cdb1ab18b49ac8531",
+      "sha256": "f43365afffdecb6b8c5415e785afe658eecd16d2a62ae0a325383708205d7068",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-auto-research/SKILL.md",
-      "sha256": "fb011385cdd109b86441bf3feb4ee4df8a25c343f1a510ad221d6a60bd0a2ebb",
+      "sha256": "1c445e2217cb3d69994586039e4d931ac7876649ac07431b213577657db917aa",
       "mode": 420
     },
     {
@@ -6330,7 +6881,7 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-auto-research/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -6350,7 +6901,7 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-auto-research/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -6365,17 +6916,17 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-auto-research/scripts/pipeline.py",
-      "sha256": "723fda6c2879d155cbf7fd8606701ca3e48041df7e64d60c409a071608a92154",
+      "sha256": "a23f57d02b4030535342cbb1ef1a647e5aa36e9714e7fa5a63bfdf20e3992daa",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-auto-research/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-auto-research/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -6385,17 +6936,17 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-auto-research/scripts/test_pipeline.py",
-      "sha256": "8c3c8d746645f519aec2229adda0767f47a7f4546b8ed5386c109492b141eb23",
+      "sha256": "847e56ea0d30fbe87e357c6a43f1f312af49bb3204335c08ec396cdd47140f0c",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-auto-research/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-auto-research/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -6425,12 +6976,12 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-candidate/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-candidate/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -6440,22 +6991,22 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-candidate/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-candidate/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-candidate/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-candidate/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -6485,12 +7036,12 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-problem/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-problem/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -6500,22 +7051,22 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-problem/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-problem/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-problem/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-problem/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -6545,12 +7096,12 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-route/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-route/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -6560,12 +7111,12 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-route/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-route/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
@@ -6575,12 +7126,12 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-route/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-create-route/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -6610,12 +7161,12 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-factor/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-factor/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -6625,27 +7176,27 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-factor/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-factor/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-factor/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-factor/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-guide/SKILL.md",
-      "sha256": "1eaf1227f6881609d38db0e0873e48df01ff485447a86df9a8fa794db5b5d612",
+      "sha256": "1e21ae5f0a60b8e470c02b2c25842536a78f2b1d79f837c2c74154cc2745ca79",
       "mode": 420
     },
     {
@@ -6670,12 +7221,12 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-guide/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-guide/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -6685,27 +7236,27 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-guide/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-guide/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-guide/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-guide/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-openapi/SKILL.md",
-      "sha256": "7345aa557e4e42b1a96029275663550e693dcb8aa0517d030c0819ef5089e5a0",
+      "sha256": "7167daba711ff87f2505f83b3ae42fddd42a88b8385f09de0ce1e15179b15525",
       "mode": 420
     },
     {
@@ -6765,7 +7316,7 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-openapi/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
@@ -6915,7 +7466,7 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-openapi/references/research/get-portfolios-code-position-risk.md",
-      "sha256": "8090ac176acf6745c8f6d3d8ff230f3fd297acde0fd05b20a4c5a44cf506a1db",
+      "sha256": "ae06fe48993c1cde9cd3d5ccb16ad3a3abe4c6d924758743b023fc612488799c",
       "mode": 420
     },
     {
@@ -7329,8 +7880,53 @@
       "mode": 420
     },
     {
+      "path": "workbuddy/plugins/skz/skills/skz-openapi/references/youpu/answers.md",
+      "sha256": "64ce4c4ef5be923bd9b4801870333dfd32331fb9962be64b16f3f2310f1e5bb8",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-openapi/references/youpu/current.md",
+      "sha256": "1b32370be999551f1557cd15d0de20263d913304ba8f0b8b1e5705ffabd5099b",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-openapi/references/youpu/history.md",
+      "sha256": "b3390d4c1d97e0a3ac469397f519330fde0517e408c349ae8fab9561c4272923",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-openapi/references/youpu/home.md",
+      "sha256": "6f53dff0d51de789d0a8261d4cbdb7f191b22d5fc9475c1fa225f8375d353c5a",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-openapi/references/youpu/market.md",
+      "sha256": "42c3ca4ffd5f72a482d4d26b78a8a4a6eb35bf70c29f6cc22959ca0e16ee64ca",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-openapi/references/youpu/ranking.md",
+      "sha256": "18fa12990a7f3d2d5cc51db2d5a8bd40bba0ac3d681ef9a4444c6b58eb626298",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-openapi/references/youpu/report.md",
+      "sha256": "375bbaea4453e8cd9785b2ceb5f6ddf71162cf6f418aef5a2b9c9cd8e206cc86",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-openapi/references/youpu/rounds.md",
+      "sha256": "52c27abb136e731d555e4372065eb7c11744950640497e63ecfff937527a8f63",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-openapi/references/youpu-health.md",
+      "sha256": "f8a6e8800fc9dfd2495cd01a4e39a3774dbee869f1915b1e6e8f5ba438216887",
+      "mode": 420
+    },
+    {
       "path": "workbuddy/plugins/skz/skills/skz-openapi/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -7340,27 +7936,27 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-openapi/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-openapi/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-openapi/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-openapi/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-portfolio/SKILL.md",
-      "sha256": "6d4f0d2dd34beaddf20c62b7847c886d662d0681f62f3fc00bb01f16c689dff6",
+      "sha256": "442c69faff2aa7e0ff10c855ca19425dd0b41733630dcc62b1860e286496acf7",
       "mode": 420
     },
     {
@@ -7390,12 +7986,12 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-portfolio/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-portfolio/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -7405,22 +8001,22 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-portfolio/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-portfolio/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-portfolio/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-portfolio/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -7450,12 +8046,12 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-strategy/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-strategy/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -7465,22 +8061,22 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-strategy/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-strategy/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-strategy/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-strategy/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     },
     {
@@ -7510,12 +8106,12 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-wallet/references/operating-contract.md",
-      "sha256": "2b2b15635af1b1bba9830e7ba870689fa3c5266f52eefe29459a915657ae25b9",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
       "mode": 420
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-wallet/scripts/_skz_common.py",
-      "sha256": "e18f1bfe8df440312d1ac2ae98bb09dae979e4b0886cfea77d7b6c6720ded626",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
       "mode": 493
     },
     {
@@ -7525,22 +8121,87 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-wallet/scripts/preflight.py",
-      "sha256": "b3ea399b500669b18fdef93d29a7a1814a8e281730c8533a8a76d33b69f8446d",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-wallet/scripts/resume.py",
-      "sha256": "0263e4917eb4d15cc7525ce2bcae3bf32bf777c3d3a16577786bb0bd20aa654e",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-wallet/scripts/validate_plan.py",
-      "sha256": "92d0a962e25cee180f5453c0a03ad0144d3802fea2250c946056ae01fd5e9d21",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
       "mode": 493
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-wallet/scripts/verify_write.py",
-      "sha256": "570c4a774d8129725fc0fcaa8282e1fd4938ef0a7e05f482dc7c9aad6e85781d",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
+      "mode": 493
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/SKILL.md",
+      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/agents/openai.yaml",
+      "sha256": "4127b9d19e1d817e6228efbbe7efff6df469f75a3a5a20bd7f5138e250012f81",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/references/billing.md",
+      "sha256": "e41ae4459541f3463433afceeb26357c3a7783af86ecd422d8a6e639bf15cddb",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/references/communication.md",
+      "sha256": "fbe9e83ec98d070349b5c385d5c9eee164bb42cb4e6505b690665d111d7b1092",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/references/exploration-coverage.md",
+      "sha256": "65dfe3d5d60ba45adae3f300a40ec152fb43eb2abe7416ad8b9b15b848cc136f",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/references/operating-contract.md",
+      "sha256": "fd0dd3bbcc9b20fd956ccc64750a358233a9d5abade57dae81f8499153288593",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/references/runner.md",
+      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "mode": 420
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/scripts/_skz_common.py",
+      "sha256": "1001bd1001d03fdeebdec458ada6fe7a21fdfc5e79d05df8c5f623763bd7f820",
+      "mode": 493
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/scripts/check_skz.py",
+      "sha256": "4d8251fcafa5aa97f45b312a2c65e530b3897617df3a7e54a2a0a6b84651360a",
+      "mode": 493
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/scripts/preflight.py",
+      "sha256": "57052986cb211680d3ced220333d4ba299cefdc2e00fbe2b4ae029f10d70705e",
+      "mode": 493
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/scripts/resume.py",
+      "sha256": "a3a600009a9892229c752aed72a439a53e080f60f506dfa226b847632ffa1498",
+      "mode": 493
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/scripts/validate_plan.py",
+      "sha256": "cd966329e0872ac65b0c8f656dcf7202dc27febe1bf3cb01bd126576dc385a79",
+      "mode": 493
+    },
+    {
+      "path": "workbuddy/plugins/skz/skills/skz-youpu/scripts/verify_write.py",
+      "sha256": "41b957eb4a008ec81d981acfb9a3c73817c82dc0983bf3fb16606508bd7dbaf4",
       "mode": 493
     }
   ]

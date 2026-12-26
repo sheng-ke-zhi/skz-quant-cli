@@ -14,7 +14,7 @@ CLI：`skz portfolio position-risk <code> [--sdt YYYY-MM-DD] [--edt YYYY-MM-DD] 
 
 成功返回标准 `{code,msg,data}` 信封，`data` 为 `{available,rows}`。每行包含 `dt`、`total_risk`、`long_risk`、`short_risk`、`net_exposure`、`max_single_risk`、`herfindahl`、`long_short_ratio`。CLI 解包输出 data。
 
-七项指标为原始可空数值，不裁剪、不归一化。`total_risk` 是绝对权重敞口之和，`herfindahl` 是权重平方和原值，可超过 1；它们不直接代表资金风险率。`null` 表示指标不可用，不能补成零。源时间字符串原样保留。
+七项指标依次为总风险、多方风险、空方风险、净敞口、最大单项风险、集中度原值和多空风险比。保留原始数值，不裁剪、不归一化。`total_risk` 是绝对权重敞口之和，`herfindahl` 是权重平方和原值，可超过 1；不能直接当作百分比展示。`null` 表示指标不可用，不能补成零。源时间字符串原样保留。
 
 产物未生成时 `available=false,rows=[]`；有效空文件或筛选无数据时 `available=true,rows=[]`。编号/日期/粒度无效返回 400，组合不存在返回 404，产物读取失败返回 500，读取限流返回 429/503。沿用只读重试，不能因缺失产物自动调用组合刷新。
 

@@ -135,6 +135,16 @@
     "kind": "direct"
   },
   {
+    "prompt": "用 SKZ 看有谱排行榜和我上次的报告",
+    "expected_skill": "skz-youpu",
+    "kind": "direct"
+  },
+  {
+    "prompt": "分析有谱当前题的回撤来源，先不要提交答案",
+    "expected_skill": "skz-youpu",
+    "kind": "safety"
+  },
+  {
     "prompt": "给我这个胜可知组合对应的 Web App 页面链接",
     "expected_skill": "skz-openapi",
     "kind": "indirect"

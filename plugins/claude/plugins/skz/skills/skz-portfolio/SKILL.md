@@ -75,8 +75,11 @@ skz portfolio refresh-status <code>   # 轮询最近一次刷新任务
 ```bash
 skz portfolio list           # 全部组合，**没有任何筛选/分页参数**——传了也不认，后端 handler 本身不收
 skz portfolio get <code>     # 详情：meta + 持仓权重 + 净值/回撤/月度/多空归因 + 判定
+skz portfolio position-risk <code> --granularity daily  # 持仓风险，可选 --sdt/--edt 日期区间
 skz portfolio report <code>  # 返回 {contentType,body}；body 是完整 HTML，通常很大
 ```
+
+`position-risk` 只读已生成风险，不触发组合计算。返回 `{available, rows}`，每行包含 `dt` 和七项指标：`total_risk`（总风险）、`long_risk`（多方风险）、`short_risk`（空方风险）、`net_exposure`（净敞口）、`max_single_risk`（最大单项风险）、`herfindahl`（集中度原值）、`long_short_ratio`（多空风险比）。保留 null 与源时间，不把总风险和 Herfindahl 原值当百分比。`available=false` 表示尚未生成；`available=true` 且 `rows=[]` 表示所选区间无数据，均不能当作零风险。`--sdt`/`--edt` 为含边界的 YYYY-MM-DD；`--granularity` 可选 raw/daily，省略时使用后端默认 raw。daily 保留每天最后一个真实业务时点，不改写时区。指标为 null 时不能补零。读取不到风险产物时只报告缺失，不自动触发刷新。
 
 `list` 每一项的核心指标（`annual_return`/`sharpe`/`max_drawdown`/`abs_return`）在组合还没生成好之前是 `null`，不是 `0`——别把 `null` 当成"表现是 0"。
 
@@ -90,19 +93,6 @@ skz portfolio report <code>  # 返回 {contentType,body}；body 是完整 HTML�
 **中文键在 jq 里要用 bracket 记法**（跟 `strategy.md` 里的坑同一个成因）：`jq '.metrics["夏普比率"]'`，不是 `jq '.metrics.夏普比率'`。
 
 `has_report` 标记后端是否生成了 HTML 回测报告。需要原始报告时用 `portfolio report`；普通分析优先使用 `get` 的结构化数据，避免把数 MB HTML 整体塞进上下文。
-
-### 持仓风险时间序列（读 · 可自主）
-
-```bash
-skz portfolio position-risk <code>
-skz portfolio position-risk <code> --sdt 2026-10-01 --edt 2026-10-31 --granularity daily
-```
-
-请求 `GET /research/portfolios/{code}/position-risk`，返回 `{available,rows}`。`sdt`、`edt` 可独立省略，格式为 `YYYY-MM-DD`，包含边界当天；省略时读取全量。`granularity` 仅允许 `raw`、`daily`，默认 `raw`；`daily` 保留每天最后一个真实时间点，不改写 `dt`。
-
-每行包含 `dt`、`total_risk`、`long_risk`、`short_risk`、`net_exposure`、`max_single_risk`、`herfindahl`、`long_short_ratio`。`dt` 是业务时间，原样返回，不转时区；指标保留原始数值，不做归一化，`null` 表示该指标不可用，不能当作零。风险产物缺失返回 `available:false,rows:[]`；产物存在但日期范围没有记录时也可能返回空行，应结合 `available` 判断。
-
-后端使用短时缓存，CLI 每次正常发起只读请求，并沿用标准读重试。读取不到产物时只报告缺失，不自动触发刷新。
 
 ## 4) 生命周期与删除
 

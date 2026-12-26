@@ -54,8 +54,21 @@ pub struct Client {
     read_only: bool,
 }
 
+// 中文别名与组合编号均作为单个原始路径段编码。
+fn portfolio_path(code: &str, suffix: &str) -> Result<String, Error> {
+    if matches!(code, "" | "." | "..") {
+        return Err(Error::Args("无效的组合编号或别名".to_string()));
+    }
+    let mut url = url::Url::parse("http://localhost/research/portfolios")
+        .expect("固定的 HTTP URL 必须可解析");
+    url.path_segments_mut()
+        .expect("HTTP URL 必须支持 path segments")
+        .push(code);
+    Ok(format!("{}{suffix}", url.path()))
+}
+
 impl Client {
-    pub fn new(cfg: &Config, token: Token) -> Self {
+    fn agent(cfg: &Config) -> ureq::Agent {
         // http_status_as_error(false)：非 2xx 也走 Ok(resp)，好让我们自己读
         // body/header 分类错误（errorCode、Retry-After）——3.x 默认会把 4xx/5xx
         // 直接变成 Err(StatusCode(u16))，只剩状态码，body 和 header 都没了。
@@ -66,7 +79,11 @@ impl Client {
             .user_agent(USER_AGENT)
             .http_status_as_error(false)
             .build();
-        let agent: ureq::Agent = config.into();
+        config.into()
+    }
+
+    pub fn new(cfg: &Config, token: Token) -> Self {
+        let agent = Self::agent(cfg);
         Client {
             base_url: cfg.base_url.clone(),
             token,
@@ -87,6 +104,85 @@ impl Client {
             return Err(Error::ReadOnly);
         }
         Ok(())
+    }
+
+    /// 健康检查不得读取本机凭据或附带 Authorization。
+    /// `GET /youpu/health`
+    pub fn youpu_health(cfg: &Config) -> Result<serde_json::Value, Error> {
+        let agent = Self::agent(cfg);
+        crate::retry::with_retry(|| {
+            match agent.get(format!("{}/youpu/health", cfg.base_url)).call() {
+                Ok(mut resp) if resp.status().is_success() => {
+                    let body = crate::http::read_body(resp.body_mut())?;
+                    serde_json::from_str(&body)
+                        .map_err(|_| Error::Internal("有谱健康检查未返回 JSON".into()))
+                }
+                Ok(resp) => Err(parse_api_error(resp)),
+                Err(e) => Err(Error::Network(e.to_string())),
+            }
+        })
+    }
+
+    fn youpu_read(&self, path: &str, query: &[(&str, String)]) -> Result<serde_json::Value, Error> {
+        crate::retry::with_retry(|| self.get_json(path, query)).map_err(youpu_error)
+    }
+
+    /// `GET /youpu/home`
+    pub fn youpu_home(&self) -> Result<serde_json::Value, Error> {
+        self.youpu_read("/youpu/home", NO_QUERY)
+    }
+    /// `GET /youpu/current`
+    pub fn youpu_current(&self) -> Result<serde_json::Value, Error> {
+        self.youpu_read("/youpu/current", NO_QUERY)
+    }
+    pub fn youpu_analysis(&self) -> Result<serde_json::Value, Error> {
+        self.youpu_read("/youpu/current", &[("analysis", "1".into())])
+    }
+    /// `GET /youpu/history`
+    pub fn youpu_history(&self) -> Result<serde_json::Value, Error> {
+        self.youpu_read("/youpu/history", NO_QUERY)
+    }
+    /// `GET /youpu/ranking`
+    pub fn youpu_ranking(&self) -> Result<serde_json::Value, Error> {
+        self.youpu_read("/youpu/ranking", NO_QUERY)
+    }
+    /// `GET /youpu/history/{id}`
+    pub fn youpu_report(
+        &self,
+        id: &str,
+        query: &[(&str, String)],
+    ) -> Result<serde_json::Value, Error> {
+        crate::youpu::validate_id(id)?;
+        self.youpu_read(&format!("/youpu/history/{id}"), query)
+    }
+    /// `GET /youpu/market`
+    pub fn youpu_market(
+        &self,
+        code: &str,
+        id: &str,
+        index: u8,
+        symbol: &str,
+    ) -> Result<serde_json::Value, Error> {
+        self.youpu_read(
+            "/youpu/market",
+            &[
+                ("code", code.into()),
+                ("id", id.into()),
+                ("index", index.to_string()),
+                ("symbol", symbol.into()),
+                ("analysis", "1".into()),
+            ],
+        )
+    }
+    /// `POST /youpu/rounds`
+    pub fn youpu_start(&self, code: &str) -> Result<serde_json::Value, Error> {
+        self.post_json("/youpu/rounds", &serde_json::json!({"code":code}))
+            .map_err(youpu_write_error)
+    }
+    /// `POST /youpu/answers`
+    pub fn youpu_answer(&self, body: &serde_json::Value) -> Result<serde_json::Value, Error> {
+        self.post_json("/youpu/answers", body)
+            .map_err(youpu_write_error)
     }
 
     fn get_json<T: DeserializeOwned>(
@@ -1274,32 +1370,12 @@ impl Client {
     /// `GET /research/portfolios/{code}` 组合详情；缺少绩效产物时仍返回配置，
     /// 由响应中的 `has_performance` 标识是否需要刷新。
     pub fn portfolio_get(&self, code: &str) -> Result<PortfolioDetail, Error> {
-        self.get_research_json(&format!("/research/portfolios/{code}"), NO_QUERY)
+        self.get_research_json(&portfolio_path(code, "")?, NO_QUERY)
     }
 
     /// `GET /research/portfolios/{code}/config` 已保存的 TOML 原文，不解析或补全配置。
     pub fn portfolio_config(&self, code: &str) -> Result<PortfolioConfigContent, Error> {
-        self.get_research_json(&format!("/research/portfolios/{code}/config"), NO_QUERY)
-    }
-
-    /// `GET /research/portfolios/{code}/position-risk` 原始持仓风险；日期包含边界，缺省全量 raw，daily 保留每天最后真实时间点。
-    pub fn portfolio_position_risk(
-        &self,
-        code: &str,
-        sdt: Option<&str>,
-        edt: Option<&str>,
-        granularity: Option<&str>,
-    ) -> Result<PortfolioPositionRisk, Error> {
-        let mut query = Vec::new();
-        for (name, value) in [("sdt", sdt), ("edt", edt), ("granularity", granularity)] {
-            if let Some(value) = value {
-                query.push((name, value.to_string()));
-            }
-        }
-        self.get_research_json(
-            &format!("/research/portfolios/{code}/position-risk"),
-            &query,
-        )
+        self.get_research_json(&portfolio_path(code, "/config")?, NO_QUERY)
     }
 
     /// `GET /research/portfolios/{code}/positions/latest` 最新已落盘目标持仓；每次发起请求，要求代理重新读取且不存储响应。
@@ -1308,8 +1384,9 @@ impl Client {
         code: &str,
     ) -> Result<PortfolioLatestPositions, Error> {
         let url = format!(
-            "{}/research/portfolios/{code}/positions/latest",
-            self.base_url
+            "{}{}",
+            self.base_url,
+            portfolio_path(code, "/positions/latest")?
         );
         let auth = format!("Bearer {}", self.token.expose());
         match self
@@ -1325,20 +1402,26 @@ impl Client {
         }
     }
 
+    /// `GET /research/portfolios/{code}/position-risk` 只读已生成的持仓风险，不触发计算。
+    pub fn portfolio_position_risk(
+        &self,
+        code: &str,
+        query: &[(&str, String)],
+    ) -> Result<PortfolioPositionRisk, Error> {
+        self.get_research_json(&portfolio_path(code, "/position-risk")?, query)
+    }
+
     /// `GET /research/portfolios/{code}/refresh-status` 刷新任务状态。
     pub fn portfolio_refresh_status(
         &self,
         code: &str,
     ) -> Result<Option<PortfolioRefreshStatus>, Error> {
-        self.get_research_json(
-            &format!("/research/portfolios/{code}/refresh-status"),
-            NO_QUERY,
-        )
+        self.get_research_json(&portfolio_path(code, "/refresh-status")?, NO_QUERY)
     }
 
     /// `GET /research/portfolios/{code}/report` HTML 报告。
     pub fn portfolio_report(&self, code: &str) -> Result<serde_json::Value, Error> {
-        self.get_text(&format!("/research/portfolios/{code}/report"))
+        self.get_text(&portfolio_path(code, "/report")?)
     }
 
     /// `PATCH /research/portfolios/{code}/status` 修改组合生命周期状态。
@@ -1351,7 +1434,7 @@ impl Client {
         let body = serde_json::json!({"expected_status": expected_status, "status": status});
         self.send_research_json(
             "PATCH",
-            &format!("/research/portfolios/{code}/status"),
+            &portfolio_path(code, "/status")?,
             NO_QUERY,
             Some(&body),
         )
@@ -1359,12 +1442,7 @@ impl Client {
 
     /// `DELETE /research/portfolios/{code}` 删除组合。
     pub fn portfolio_delete(&self, code: &str) -> Result<serde_json::Value, Error> {
-        self.send_research_json::<(), _>(
-            "DELETE",
-            &format!("/research/portfolios/{code}"),
-            NO_QUERY,
-            None,
-        )
+        self.send_research_json::<(), _>("DELETE", &portfolio_path(code, "")?, NO_QUERY, None)
     }
 
     /// `POST /research/portfolios` 建组合（body 由 stdin 透传）。202 Accepted：
@@ -1377,7 +1455,7 @@ impl Client {
     pub fn portfolio_refresh(&self, code: &str) -> Result<CreatePortfolioAck, Error> {
         self.send_research_json(
             "POST",
-            &format!("/research/portfolios/{code}/refresh"),
+            &portfolio_path(code, "/refresh")?,
             NO_QUERY,
             Option::<&serde_json::Value>::None,
         )
@@ -1615,6 +1693,41 @@ fn parse_api_error_body(code: u16, body: &str, retry_after_ms: Option<u64>) -> E
                 retry_after_ms,
             }
         }
+    }
+}
+
+fn youpu_error(mut error: Error) -> Error {
+    if let Error::Api {
+        code,
+        title,
+        status,
+        ..
+    } = &mut error
+    {
+        match code.as_str() {
+            "INVALID_TOKEN_CLIENT" | "INSUFFICIENT_SCOPE" => {
+                title.push_str(" 请用 skz auth login 重新授权有谱权限，覆盖同名身份需 --replace。")
+            }
+            "API_NOT_AUTHORIZED" => title.push_str(" 请为该 API Key 授予所需的有谱评测接口。"),
+            _ if *status == 409 => title.push_str(" 请先查看 skz youpu current，勿重交旧答案。"),
+            _ => {}
+        }
+    }
+    error
+}
+
+// 网关超时、响应体损坏都可能发生在服务端已经交卷之后。
+fn youpu_write_error(error: Error) -> Error {
+    let verify_with = "skz youpu current";
+    match error {
+        Error::Api {
+            status: 500..=599, ..
+        }
+        | Error::Internal(_) => Error::WriteNetwork {
+            msg: "未能确认评测写入结果，若当前轮次已结束请查 skz youpu history".into(),
+            verify_with,
+        },
+        other => youpu_error(other.into_write_unknown(verify_with)),
     }
 }
 

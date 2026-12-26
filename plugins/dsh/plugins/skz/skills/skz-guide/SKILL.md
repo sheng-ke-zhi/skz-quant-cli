@@ -9,6 +9,8 @@ description: 胜可知（Shengkezhi）量化平台的投研导航与编排技能
 
 产品同时服务两种人，都走这五步，只是高度不同：**专业量化**自己有方向和判断，你当加速器、照做即可；**不太懂的人**说不清经济逻辑、看不懂回测，你当领路人、替他补判断。（「加速器/领路人」是给你自己分诊用的内部叫法，**别说给用户听**。）CLI 是不预设水平的裸原语，落差全靠你补。
 
+用户要参加有谱评测、查看评测报告、分析考题或续答时，切换到 `skz-youpu`。查询进度或成绩无需开考。
+
 ## 使用前加载契约
 
 执行任何 `skz` 命令前，完整读取 [references/operating-contract.md](references/operating-contract.md)。因子挖掘或策略探索前完整读取 [references/billing.md](references/billing.md)。需要解释结果、申请确认或给下一步时，再读取 [references/communication.md](references/communication.md)。当用户想补齐策略探索覆盖或问下一步该探索什么时，读取 [references/exploration-coverage.md](references/exploration-coverage.md)：以补齐现有问题 × 路线的探索覆盖、尽量取得有效策略产出为目标，结合用户的研究目标给出有理由的建议；不要把参考流程当成机械脚本，也绝不自动触发付费探索。不要把 reference 的正文复制回本文件。

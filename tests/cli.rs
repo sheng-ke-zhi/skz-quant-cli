@@ -958,6 +958,180 @@ fn auth_use_changes_token_used_by_network_commands() {
     assert!(out.status.success());
 }
 
+fn config_with_named_identities(active: Option<&str>) -> TempDir {
+    let dir = config_with_token("unused");
+    std::fs::write(
+        creds_file(dir.path()),
+        serde_json::to_vec(&serde_json::json!({
+            "version": 1, "active": active, "identities": {
+                "alice": {"account": "alice", "token": "sk_alice", "writePolicy": "deny"},
+                "bob": {"account": "bob", "token": "sk_bob", "writePolicy": "allow"}
+            }
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+    dir
+}
+
+#[test]
+fn id_selects_read_and_write_credentials_without_changing_default() {
+    let server = MockServer::start();
+    let markets = server.mock(|when, then| {
+        when.method(GET)
+            .path("/market/markets")
+            .header("authorization", "Bearer sk_bob");
+        then.json_body(serde_json::json!([]));
+    });
+    let portfolios = server.mock(|when, then| {
+        when.method(GET)
+            .path("/research/portfolios")
+            .header("authorization", "Bearer sk_bob");
+        then.json_body(serde_json::json!({"code": 0, "msg": "ok", "data": {"items": []}}));
+    });
+    let write = server.mock(|when, then| {
+        when.method(POST)
+            .path("/strategy/routes")
+            .header("authorization", "Bearer sk_bob");
+        then.json_body(serde_json::json!({"routeCode": "RT_1"}));
+    });
+    let default = server.mock(|when, then| {
+        when.method(GET)
+            .path("/market/markets")
+            .header("authorization", "Bearer sk_alice");
+        then.json_body(serde_json::json!([]));
+    });
+    for active in [None, Some("alice")] {
+        let dir = config_with_named_identities(active);
+        let before = std::fs::read(creds_file(dir.path())).unwrap();
+        for args in [
+            vec!["--id", "bob", "markets"],
+            vec!["portfolio", "--id", "bob", "list"],
+            vec!["route", "create", "--id", "bob"],
+        ] {
+            skz(&dir)
+                .args(args)
+                .env("SKZ_BASE_URL", server.base_url())
+                .write_stdin(r#"{"name":"x"}"#)
+                .assert()
+                .success();
+        }
+        let fallback = skz(&dir)
+            .arg("markets")
+            .env("SKZ_BASE_URL", server.base_url())
+            .output()
+            .unwrap();
+        assert_eq!(
+            fallback.status.code(),
+            Some(if active.is_some() { 0 } else { 3 })
+        );
+        assert_eq!(std::fs::read(creds_file(dir.path())).unwrap(), before);
+    }
+    markets.assert_calls(2);
+    portfolios.assert_calls(2);
+    write.assert_calls(2);
+    default.assert_calls(1);
+}
+
+#[test]
+fn id_status_and_writes_respect_selected_and_global_read_only_policy() {
+    let dir = config_with_named_identities(Some("alice"));
+    let server = MockServer::start();
+    let requests = server.mock(|_, then| {
+        then.status(500);
+    });
+    let before = std::fs::read(creds_file(dir.path())).unwrap();
+    for (identity, global, read_only) in [
+        ("alice", false, true),
+        ("bob", false, false),
+        ("bob", true, true),
+    ] {
+        let mut status = skz(&dir);
+        status
+            .args(["auth", "status", "--id", identity])
+            .env_remove("SKZ_READ_ONLY");
+        if global {
+            status.env("SKZ_READ_ONLY", "1");
+        }
+        let out = status.output().unwrap();
+        assert!(out.status.success());
+        let body = json(&out.stdout);
+        assert_eq!(body["active"], identity);
+        assert_eq!(body["account"], identity);
+        assert_eq!(body["present"], true);
+        assert_eq!(body["readOnly"], read_only);
+        assert_eq!(body["globalReadOnly"], global);
+        assert!(!String::from_utf8_lossy(&out.stdout).contains("sk_"));
+        if read_only {
+            let mut write = skz(&dir);
+            write
+                .args(["llm-config", "delete", "config-1", "--id", identity])
+                .env("SKZ_BASE_URL", server.base_url())
+                .env_remove("SKZ_READ_ONLY");
+            if global {
+                write.env("SKZ_READ_ONLY", "1");
+            }
+            write.assert().code(8);
+        }
+    }
+    requests.assert_calls(0);
+    assert_eq!(std::fs::read(creds_file(dir.path())).unwrap(), before);
+}
+
+#[test]
+fn id_rejects_unknown_names_and_auth_mutations_without_fallback() {
+    let dir = config_with_named_identities(Some("alice"));
+    let before = std::fs::read(creds_file(dir.path())).unwrap();
+    let server = MockServer::start();
+    let requests = server.mock(|_, then| {
+        then.status(500);
+    });
+    for identity in ["missing", "Bob", ""] {
+        for args in [
+            vec!["--id", identity, "markets"],
+            vec!["auth", "status", "--id", identity],
+        ] {
+            let out = skz(&dir)
+                .args(args)
+                .env("SKZ_BASE_URL", server.base_url())
+                .output()
+                .unwrap();
+            assert_eq!(out.status.code(), Some(2));
+            assert_eq!(json(&out.stderr)["error"]["action"], "fix_params");
+        }
+    }
+    skz(&dir)
+        .args(["--id", "alice", "auth", "use", "bob"])
+        .assert()
+        .code(2);
+    requests.assert_calls(0);
+    assert_eq!(std::fs::read(creds_file(dir.path())).unwrap(), before);
+}
+
+#[test]
+fn id_write_unknown_verification_keeps_selected_identity() {
+    let dir = config_with_named_identities(Some("alice"));
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let base_url = format!("http://{}", listener.local_addr().unwrap());
+    drop(listener);
+    let out = skz(&dir)
+        .args(["--id", "bob", "route", "create"])
+        .env("SKZ_BASE_URL", base_url)
+        .write_stdin(r#"{"name":"x"}"#)
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(7));
+    let body = json(&out.stderr);
+    let remediation = &body["error"]["remediation"];
+    assert_eq!(remediation["verifyWith"], "skz --id bob factor-routes list");
+    assert!(
+        remediation["howTo"]
+            .as_str()
+            .unwrap()
+            .contains("skz --id bob factor-routes list")
+    );
+}
+
 #[test]
 fn base_url_flag_is_rejected() {
     let dir = config_with_token("sk_test");
@@ -2151,13 +2325,13 @@ fn portfolio_list_returns_items() {
 }
 
 #[test]
-fn portfolio_position_risk_preserves_business_times_and_raw_metrics() {
+fn portfolio_position_risk_preserves_source_values_in_read_only_mode() {
     let server = MockServer::start();
     let cfg = config_with_token("sk_test");
     let payload = serde_json::json!({"available": true, "rows": [{
-        "dt": "2026-10-30T23:45:00Z", "total_risk": 2.7, "long_risk": 2.1,
-        "short_risk": 0.6, "net_exposure": 1.5, "max_single_risk": 1.2,
-        "herfindahl": 0.42, "long_short_ratio": null
+        "dt": "2026-10-30T23:00:00Z", "total_risk": 1.25, "long_risk": 1.0,
+        "short_risk": 0.25, "net_exposure": -0.0000002, "max_single_risk": 0.4,
+        "herfindahl": 0.32, "long_short_ratio": null
     }]});
     for options in [
         vec![],
@@ -2211,35 +2385,53 @@ fn portfolio_position_risk_preserves_business_times_and_raw_metrics() {
 }
 
 #[test]
-fn portfolio_position_risk_unavailable_is_a_successful_empty_result() {
-    let value = assert_cli_route(
-        GET,
-        "/research/portfolios/PF_1/position-risk",
-        &["portfolio", "position-risk", "PF_1"],
-        "",
-        200,
-        r#"{"code":0,"msg":"ok","data":{"available":false,"rows":[]}}"#,
-    );
-    assert_eq!(value, serde_json::json!({"available": false, "rows": []}));
+fn portfolio_position_risk_defaults_and_empty_states() {
+    let server = MockServer::start();
+    let cfg = config_with_token("sk_test");
+    for available in [false, true] {
+        let payload = serde_json::json!({"available": available, "rows": []});
+        let mut m = server.mock(|when, then| {
+            when.method(GET)
+                .path("/research/portfolios/PF_1/position-risk")
+                .is_true(|req| req.query_params().is_empty());
+            then.status(200)
+                .json_body(serde_json::json!({"code": 0, "msg": "ok", "data": payload}));
+        });
+        let out = skz(&cfg)
+            .args(["portfolio", "position-risk", "PF_1"])
+            .env("SKZ_BASE_URL", server.base_url())
+            .output()
+            .unwrap();
+        m.assert_calls(1);
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        assert_eq!(json(&out.stdout), payload);
+        m.delete();
+    }
 }
 
 #[test]
-fn portfolio_position_risk_rejects_invalid_query_before_request() {
+fn portfolio_position_risk_rejects_invalid_filters_before_request() {
     let server = MockServer::start();
     let m = server.mock(|when, then| {
-        when.method(GET);
-        then.status(200);
+        when.any_request();
+        then.status(500);
     });
     let cfg = config_with_token("sk_test");
-    for options in [
-        vec!["--sdt", "2026-02-30"],
-        vec!["--edt", "20261031"],
-        vec!["--sdt", "2026-10-31", "--edt", "2026-10-01"],
-        vec!["--granularity", "weekly"],
+    for args in [
+        vec!["PF_1", "--sdt", "2026-02-30"],
+        vec!["PF_1", "--edt", "bad"],
+        vec!["PF_1", "--edt", "20261031"],
+        vec!["PF_1", "--sdt", "2026-11-01", "--edt", "2026-10-01"],
+        vec!["PF_1", "--granularity", "weekly"],
+        vec![" "],
     ] {
         let out = skz(&cfg)
-            .args(["portfolio", "position-risk", "PF_1"])
-            .args(options)
+            .args(["portfolio", "position-risk"])
+            .args(args)
             .env("SKZ_BASE_URL", server.base_url())
             .output()
             .unwrap();
@@ -2310,6 +2502,32 @@ fn portfolio_latest_positions_uses_uncached_endpoint_and_preserves_snapshots() {
         );
         assert_eq!(json(&out.stdout), payload);
         m.delete();
+    }
+}
+
+#[test]
+fn portfolio_chinese_alias_is_encoded_once_under_api_prefix() {
+    let server = MockServer::start();
+    let cfg = config_with_token("sk_test");
+    for (command, suffix) in [
+        ("latest-positions", "/positions/latest"),
+        ("config", "/config"),
+    ] {
+        let m = server.mock(|when, then| {
+            when.method(GET).path(format!(
+                "/open/v1/research/portfolios/%E7%A8%B3%E5%81%A5%E7%BB%84%E5%90%881sss{suffix}"
+            ));
+            then.status(404).json_body(serde_json::json!({
+                "code": 40400, "msg": "组合别名不存在或已停用", "data": null
+            }));
+        });
+        let out = skz(&cfg)
+            .args(["portfolio", command, "稳健组合1sss"])
+            .env("SKZ_BASE_URL", format!("{}/open/v1", server.base_url()))
+            .output()
+            .unwrap();
+        m.assert_calls(1);
+        assert_eq!(json(&out.stderr)["error"]["status"], 404);
     }
 }
 
@@ -7070,6 +7288,14 @@ fn oauth_command(dir: &TempDir, server: &MockServer) -> std::process::Command {
 }
 
 fn oauth_login_process(dir: &TempDir, server: &MockServer) -> (std::process::Child, url::Url) {
+    oauth_login_policy(dir, server, "--read-only")
+}
+
+fn oauth_login_policy(
+    dir: &TempDir,
+    server: &MockServer,
+    policy: &str,
+) -> (std::process::Child, url::Url) {
     use std::io::BufRead;
     server.mock(|when, then| {
         when.method(GET).path("/.well-known/openid-configuration");
@@ -7084,7 +7310,7 @@ fn oauth_login_process(dir: &TempDir, server: &MockServer) -> (std::process::Chi
         "auth",
         "login",
         "browser",
-        "--read-only",
+        policy,
         "--no-browser",
         "--timeout",
         "10",
@@ -7095,11 +7321,19 @@ fn oauth_login_process(dir: &TempDir, server: &MockServer) -> (std::process::Chi
         .spawn()
         .unwrap();
     let mut reader = std::io::BufReader::new(child.stderr.take().unwrap());
+    let mut prompt = String::new();
+    reader.read_line(&mut prompt).unwrap();
     let mut line = String::new();
     reader.read_line(&mut line).unwrap();
-    line.clear();
-    reader.read_line(&mut line).unwrap();
     let url = url::Url::parse(line.trim()).unwrap();
+    let params = url
+        .query_pairs()
+        .collect::<std::collections::HashMap<_, _>>();
+    assert_eq!(params["client_id"], "skz-cli");
+    assert!(prompt.contains(&params["state"][..6].to_ascii_uppercase()));
+    let scopes: Vec<_> = params["scope"].split_whitespace().collect();
+    assert!(scopes.contains(&"market:read") && scopes.contains(&"youpu:read"));
+    assert_eq!(scopes.contains(&"youpu:write"), policy == "--allow-write");
     // 交回管道，失败测试仍能读取后续 JSON 错误。
     child.stderr = Some(reader.into_inner());
     (child, url)
@@ -7127,6 +7361,9 @@ fn oauth_callback(authorize: &url::Url, query: &str) -> String {
     stream.read_to_string(&mut response).unwrap();
     response
 }
+
+#[path = "support/youpu.rs"]
+mod youpu;
 
 #[test]
 fn oauth_login_uses_public_api_despite_internal_discovery_endpoint() {
@@ -7241,6 +7478,66 @@ fn expired_oauth(dir: &TempDir, base: &str) {
                 "token_endpoint":format!("{base}/oauth/token"),"base_url":format!("{base}/open/v1")}
         }}
     })).unwrap()).unwrap();
+}
+
+#[test]
+fn id_oauth_refreshes_only_selected_identity_and_preserves_default() {
+    let dir = TempDir::new().unwrap();
+    let server = MockServer::start();
+    expired_oauth(&dir, &server.base_url());
+    skz(&dir)
+        .args(["auth", "add", "default", "--allow-write"])
+        .write_stdin("sk_default")
+        .assert()
+        .success();
+    skz(&dir)
+        .args(["auth", "use", "default"])
+        .assert()
+        .success();
+    let before_bytes = std::fs::read(creds_file(dir.path())).unwrap();
+    let before = json(&before_bytes);
+    let token = server.mock(|when, then| {
+        when.method(POST)
+            .path("/oauth/token")
+            .body_includes("refresh_token=old-refresh");
+        then.json_body(oauth_tokens("new-access", "new-refresh"));
+    });
+    let who = server.mock(|when, then| {
+        when.method(GET)
+            .path("/open/v1/research/whoami")
+            .header("authorization", "Bearer new-access");
+        then.json_body(serde_json::json!({"code": 0, "msg": "ok", "data": {"user_id": "browser"}}));
+    });
+    let status = skz(&dir)
+        .args(["--id", "browser", "auth", "status"])
+        .output()
+        .unwrap();
+    assert!(status.status.success());
+    assert_eq!(json(&status.stdout)["authType"], "oauth");
+    assert_eq!(std::fs::read(creds_file(dir.path())).unwrap(), before_bytes);
+    token.assert_calls(0);
+    let out = oauth_command(&dir, &server)
+        .args(["--id", "browser", "whoami"])
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    token.assert_calls(1);
+    who.assert_calls(1);
+    let after = json(&std::fs::read(creds_file(dir.path())).unwrap());
+    assert_eq!(after["active"], "default");
+    assert_eq!(
+        after["identities"]["default"],
+        before["identities"]["default"]
+    );
+    assert_eq!(after["identities"]["browser"]["token"], "new-access");
+    assert_eq!(
+        after["identities"]["browser"]["oauth"]["refresh_token"],
+        "new-refresh"
+    );
 }
 
 #[test]

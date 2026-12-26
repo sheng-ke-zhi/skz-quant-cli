@@ -13,17 +13,19 @@
 
 ## 身份与只读策略
 
-每条工作流开工前运行：
+有谱评测使用同一 SKZ 身份，以 `skz youpu whoami` 核对模型身份。仅查健康状态无需凭据，仅开放部分接口的 Key 按已授权范围读取。其他业务工作流开工前运行：
 
 ```bash
 skz auth status
 skz whoami
 ```
 
-- `active` 决定资产、余额和数据归属。不得根据读写权限自行切换身份。
+- 用户指定身份时，每条 CLI 命令都带同一个 `--id <identity>`，包括 `auth status`、`whoami`、业务预检、提交、轮询与写后核验。`--id` 只选择本次身份，不改变机器默认值；省略时沿用 `auth use` 保存的默认值。身份不存在时停止，不回退到其他账户。不得根据读写权限自行切换身份。
+- `auth status` 的 `active` 是本次选中的身份，决定资产、余额和数据归属；机器默认值用 `auth list` 查看。
+- 公共辅助脚本（`preflight.py`、`resume.py`、`validate_plan.py`、`verify_write.py`）和自动投研入口 `run_pipeline.sh` / `pipeline.py` 同样接受 `--id <identity>`，会在所有 CLI 调用（含翻页）上传递；使用临时身份时必须显式传入，不先 `auth use`。
 - `readOnly:true` 表示当前身份或整台机器禁止写。停止所有写操作并交给用户，不得换 key、改环境变量或绕过 CLI。
 - 没有 token、没有默认身份或缺 scope 时，按错误里的 `action` 和 `remediation` 处理。不得自行切换到权限更高的身份。
-- 用户可通过 `skz auth login <identity> --read-only|--allow-write` 在浏览器授权，也可用 `auth add` 从 stdin 保存 API key；身份保存后由用户明确选择 `auth use <identity>`。不得自行提高写权限或覆盖身份。
+- 用户可通过 `skz auth login <identity> --read-only|--allow-write` 在浏览器授权，也可用 `auth add` 从 stdin 保存 API key；身份保存后按用户指定的 `--id <identity>` 使用，或由用户用 `auth use <identity>` 设置默认身份。不得自行提高写权限或覆盖身份。
 - OAuth 业务请求前自动续期；`auth status` 的 `authType` 为 `oauth` 时，`expiresIn` 是 access token 剩余秒数。`loginRequired:true` 表示刷新失败或中断，交给用户重新登录（同名覆盖需 `--replace` 并指定写策略），不得自行重放刷新请求。`status` 只读本地文件，不保证服务端凭据仍有效。
 - token 只保存在受限凭据文件；不要在输出中展示 token。浏览器授权链接不含 token，但包含短期 state 和 PKCE 参数，也不要转发。
 
@@ -33,6 +35,7 @@ skz whoami
 
 | 操作 | 原因 |
 |---|---|
+| `youpu start` / `youpu answer` / `youpu run` | 开考立即计时，交卷不能修改。整轮授权仅覆盖本轮，外部程序可能产生模型费用 |
 | `mine start` / `explore start` | 付费触发 |
 | `promote start` | 免费，但会保存入库并消费候选 |
 | `strategy refresh` | 按去重后的策略数付费更新实盘结果 |
@@ -189,6 +192,7 @@ DSH 网页版默认关闭 skill，装完后到 Settings → Plugins 确认 `skil
 | `skz-strategy` | 已入库策略与实盘更新 |
 | `skz-portfolio` | 组合 |
 | `skz-openapi` | 开放 API 与页面直达 |
+| `skz-youpu` | 有谱模型评测、训练期分析、作答、历史复盘和排行榜 |
 
 任务跨边界时切换到对应技能，不在当前册猜另一册的契约；本表不扩大任何技能的写权限。
 

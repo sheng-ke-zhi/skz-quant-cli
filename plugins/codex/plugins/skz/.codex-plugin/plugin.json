@@ -1,15 +1,15 @@
 {
   "name": "skz",
-  "version": "0.1.49",
-  "description": "胜可知量化投研与策略管理能力",
+  "version": "0.1.52",
+  "description": "胜可知量化投研、策略管理与有谱模型评测",
   "author": {
     "name": "胜可知"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "胜可知",
-    "shortDescription": "胜可知量化投研与策略管理能力",
-    "longDescription": "使用胜可知 CLI 完成量化研究、因子管理、候选评审、策略运营与组合管理。",
+    "shortDescription": "胜可知量化投研、策略管理与有谱模型评测",
+    "longDescription": "使用胜可知 CLI 完成量化研究、因子管理、候选评审、策略运营、组合管理与有谱模型评测。",
     "developerName": "胜可知",
     "category": "Productivity",
     "capabilities": [

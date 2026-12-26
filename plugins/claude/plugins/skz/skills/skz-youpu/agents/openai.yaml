@@ -1,0 +1,4 @@
+interface:
+  display_name: "胜可知有谱评测"
+  short_description: "查看有谱题库和历史报告，分析训练期数据，按授权作答并复盘"
+  default_prompt: "请用 $skz-youpu 查看我最近一次完赛的报告，区分判断错误和超时。"

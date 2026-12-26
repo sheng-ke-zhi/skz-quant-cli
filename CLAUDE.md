@@ -43,6 +43,7 @@ Linux 系统 CA 回归还需 `python3` 和 `openssl`，仅在临时目录生成 
 
 ## 架构
 
+- `youpu/` —— 有谱模型评测、训练期查询和外部模型程序协议。仅 `query --csv` 输出 CSV，其他业务命令沿用 JSON。开考和交卷沿用只读策略，不重放，回执不确定时查当前轮次和历史。
 - `client.rs` —— ureq(blocking + rustls)客户端;端点预定义;GET=读,POST=写/触发。自身不读文件/env,构造时注入 `base_url` + `token`。
 - `config.rs` —— 默认 API 地址(`https://api.shengkezhi.com/open/v1`)+ 超时配置，创建联网客户端时读取。
 - `oauth.rs` —— CLI 浏览器 OAuth（发现配置、S256 PKCE、loopback 回调、换码/续期），凭据落盘后跳成功页；一次性授权码与 refresh token 不重试。
@@ -80,7 +81,7 @@ Linux 系统 CA 回归还需 `python3` 和 `openssl`，仅在临时目录生成 
    - **付费写可先做免费预检读**：预检读照常允许重试，全部通过后才执行一次不重试的写。预检阶段网络失败说明写尚未发生，返回 `retry_later`；真正进入写后的传输错误才是 `check_existing`。
    - **幂等写也不开口子。** `strategy memo` 是免费的幂等覆盖写、重发完全无害,语义上更像 `retry_later`,但**照样不重试**。这条规则的全部价值在于零例外:一旦承认"幂等写可以重试",此后每加一个写命令都要先判它属于哪边,而判错的代价是重复扣费——为省一次 memo 重试不值得。加新写命令时不要援引 memo 来论证例外。
 2. **Token 永不泄露。** 别 log token;别给 `Token` 加会打印内容的 `Debug`/`Display`;取用只经 `expose()`。
-3. **凭据不读环境变量。** token 只来自凭据文件；联网命令只用 `auth use` 持久化的 active 身份。新增其他凭据来源或临时身份选择器前必须先明确优先级与安全边界。
+3. **凭据不读环境变量。** token 只来自凭据文件；联网命令优先使用 `--id <identity>` 指定的本次身份，省略时使用 `auth use` 持久化的 active 身份。`--id` 不改变默认值；身份不存在时明确报错，不回退。临时选择仍遵守身份写策略、全局只读限制、OAuth 环境绑定与文件锁内续期。`auth status --id` 检查同一个身份；身份管理命令不接受 `--id`。新增其他凭据来源或临时身份选择器前必须先明确优先级与安全边界。
    - **这条只管凭据,不管行为开关。** `config.rs` 一直在读 `SKZ_BASE_URL`,现在又加了 `SKZ_READ_ONLY`(见下「只读模式」),都不违反这条——读 env 拿 token 会把密钥摊进进程表和各种 dump,读 env 拿一个 URL 或布尔开关没有这个问题。别把这条援引成「skz 不读 env」。
 4. **先校验,再执行目标请求。** page/size、日期、run-id 数量(≤100)、固定枚举、stdin 结构、`problem create` 在 `stock`/`etf`/`future` 数据集下的 symbol 后缀先本地校验；`mine/explore start` 的资产 code、`portfolio create` 的 code 冲突与实盘候选、`mining factors --group` 再通过免费读动态预检。失败均为 exit 2，且目标请求不会发出；其余字段级合法性交后端(400 → `fix_params`)。
    - **判据是「后端对这个参数会静默失败」**,不是「这个参数看着重要」。三种静默失败都实测过:① **静默回空**(`strategy list --status` 传错 → `items:[]`,和真空仓库长得一模一样);② **静默忽略**(`strategy trades --kind` 传错 → 照样回全量,调用方以为筛过了);③ **受理后异步失败**(`mine/explore start` 传不存在的 route/problem → exit 0 起一个 run,7 秒后才 `ok:false`,**而这是花钱的接口**)。共性是**错误被伪装成一个合法结果**,agent 会照着错结论一路走下去。后端明确报 400/422 的字段不在此列——那本来就能正确分支到 `fix_params`,再加一道本地校验只会把值域钉死在 CLI 里。
@@ -116,7 +117,7 @@ Linux 系统 CA 回归还需 `python3` 和 `openssl`，仅在临时目录生成 
 - `all` 只处理本机识别得到的 harness；单 target 输出对象，多 target 输出数组。dsh 除 PATH 上的 `dsh` 外，有 `~/.dsh` / `$DSH_HOME` 也算在场。
 - 技能清单只维护 `plugin-src/skills.txt`，生成器、Rust 安装器与测试共用；DSH/Hermes 的状态检查同时校验实际安装文件的 SHA256 和 Unix mode。
 - bundle 同步到 `~/.skz/plugins/<target>/source`，receipt 位于同级 `.skz-plugin-install.json`；contract 当前为 `4.3`。
-- Claude/Codex 使用本地 marketplace，OpenClaw 使用 Claude-compatible marketplace，Hermes 使用 `plugin.yaml` 和原生 skills 注册。DSH 把技能清单中的十册 skill 拷到 `$DSH_HOME/skills`（默认 `~/.dsh/skills`），不走 `dsh plugin add`。
+- Claude/Codex 使用本地 marketplace，OpenClaw 使用 Claude-compatible marketplace，Hermes 使用 `plugin.yaml` 和原生 skills 注册。DSH 把技能清单中的全部 skill 拷到 `$DSH_HOME/skills`（默认 `~/.dsh/skills`），不走 `dsh plugin add`。
 - WorkBuddy 首版仅 Windows：生成 `.codebuddy-plugin` marketplace；`src/plugin/workbuddy.rs` 优先用宿主受管 Node 调用桌面包内 `cli/bin/codebuddy`。安装位置由 `workbuddy_desktop.rs/.ps1` 共用解析当前用户/会话进程、App Paths 和安装登记，不扫描目录或猜默认路径；支持显式 `SKZ_WORKBUDDY_APP_DIR`。选定位置保存在目标状态目录的 `desktop.json`，冲突不自动换版本；只有隐藏安装器入口的 `--interactive` 可弹出定位 UI。`all` 根据受支持桌面包存在性探测，不以 Node 是否存在过滤。
 - WorkBuddy 子进程的 `CODEBUDDY_CONFIG_DIR` 与 `WORKBUDDY_CONFIG_DIR` 均指向后者指定的目录（默认 `~/.workbuddy`），工作目录使用包内入口目录，不加载当前项目 scope。原生管理文件只读，禁止直接写登记、启用配置或缓存；宿主可能错误退出 0，必须检查错误输出及事后登记/实际文件 SHA256。
 - WorkBuddy 同名市场必须指向 SKZ staging；升级拒绝其他 scope 共用的安装，卸载保留其他 scope 仍需要的市场/source。失败不写成功 receipt，`workbuddy-pending.json` 保存重试时应恢复的启用意图。同版重装会复用坏缓存，因此用 `workbuddy_gateway.rs` 临时启动宿主带随机口令认证的回环 API，检查认证后向原生 `/api/v1/plugins` 传 `options.force=true` 强制刷新；禁用 MCP 和会话保存，不发起模型任务，结束关闭子进程。维护前暂时禁用 SKZ，结束后恢复原启用意图；不直接写宿主缓存或登记，不持久化维护口令。

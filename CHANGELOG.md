@@ -1,3 +1,25 @@
+## v0.1.52 (2026-11-06)
+
+### Feat
+
+- support per-command identity selection with --id
+
+## v0.1.51 (2026-11-04)
+
+### Fix
+
+- include position risk in route audit
+
+## v0.1.50 (2026-11-04)
+
+### Feat
+
+- **portfolio**: add position risk query and skill documentation
+
+### Fix
+
+- align route deletion with permanent factor cascade
+
 ## v0.1.49 (2026-10-28)
 
 ### Fix

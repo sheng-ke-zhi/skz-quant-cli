@@ -64,16 +64,27 @@ skz plugin status claude
 
 ```bash
 skz auth login personal --allow-write
-skz auth use personal
-skz auth status
-skz whoami
+skz --id personal auth status
+skz --id personal whoami
 ```
 
-`auth login` 会输出授权链接。手动打开链接，登录网页并点击“授权并继续”；需要自动打开浏览器时，加上 `--browser`。登录会保存名为 `personal` 的本机身份，随后由 `auth use` 选为默认身份。
+`auth login` 会输出授权链接。手动打开链接，登录网页并点击“授权并继续”；需要自动打开浏览器时，加上 `--browser`。登录会保存名为 `personal` 的本机身份，之后可直接用 `--id personal` 执行命令，无需先切换默认身份：
+
+```bash
+skz --id personal portfolio list
+```
+
+`--id` 只对本次命令生效，不改变机器默认身份。不带时使用 `skz auth use <身份名>` 保存的默认值；身份不存在会报错，不回退到其他账户。
 
 每次登录必须选择 `--allow-write` 或 `--read-only`。上面的示例允许 CLI 发出写请求，适合需要开展研究和管理资产的账户；只查询时使用 `--read-only`。`--allow-write` 不会增加服务端权限，也不替代付费和重要资产操作前的人工确认。
 
 `auth status` 检查本机身份和只读状态，`whoami` 联网确认实际账户归属。多账户、API key、重新登录和远程 SSH 登录见[账户与授权说明](docs/authentication.md)。
+
+## 有谱评测
+
+用 `skz youpu health` 匿名检查服务。登录后用 `skz --id NAME youpu home` 查看题库，`skz --id NAME youpu current` 查看未完成轮次。新版 SKZ 与投研共用登录和身份选择，旧身份首次使用评测需[重新授权](docs/authentication.md#有谱评测授权)。
+
+[有谱技能](plugin-src/books/skz-youpu/SKILL.md)覆盖训练期八种图表、CSV 导出、作答和复盘。运行 `skz youpu --help` 查看命令。开考立即计时，提交无法修改。自动作答前阅读[模型程序协议](plugin-src/books/skz-youpu/references/runner.md)。
 
 ## 可以让助手做什么
 
@@ -81,6 +92,7 @@ skz whoami
 
 | 技能 | 用途 | 你可以说 |
 | --- | --- | --- |
+| `skz-youpu` | 使用 SKZ 身份参加有谱模型评测，分析训练数据，查看成绩、报告和排行 | “帮我复盘有谱最近一轮的错题” |
 | `skz-guide` | 梳理想法、确定研究方向，衔接因子挖掘、研究问题和策略探索 | “帮我研究一个动量策略” |
 | `skz-auto-research` | 按已确认的计划串行挖掘、批量探索，生成 HTML 审核报告 | “复现这个策略，跑完出汇总报告” |
 | `skz-create-route` | 明确观察对象、经济逻辑与失效条件，查重并在确认后创建因子路线，取得路线 code | “对手盘想清楚了，帮我建这条因子路线” |
@@ -132,7 +144,7 @@ skz auth status
 
 ## 常用查询
 
-需要手动检查时，可以从这些命令开始。业务查询使用当前默认身份，通常输出 JSON。
+需要手动检查时，可以从这些命令开始。业务查询用 `--id <身份名>` 指定本次账户，不带时使用当前默认身份，通常输出 JSON。
 
 | 查询内容 | 命令 |
 | --- | --- |
@@ -142,6 +154,7 @@ skz auth status
 | 实际账户归属 | `skz whoami` |
 | 钱包余额 | `skz wallet balance` |
 | 组合 TOML 原文 | `skz portfolio config <code>` |
+| 组合持仓风险 | `skz portfolio position-risk <code> [--sdt YYYY-MM-DD] [--edt YYYY-MM-DD] [--granularity raw\|daily]` |
 | 组合最新目标持仓 | `skz portfolio latest-positions <code>` |
 
 组合配置返回 `{"toml":"..."}`，保留注释和格式，每次读取最新落盘配置。将 `YOUR_PORTFOLIO_CODE` 换成组合 code，再用 jq 提取原文：
