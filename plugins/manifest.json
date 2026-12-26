@@ -31,7 +31,7 @@
     },
     {
       "path": "claude/plugins/skz/.claude-plugin/plugin.json",
-      "sha256": "f43365afffdecb6b8c5415e785afe658eecd16d2a62ae0a325383708205d7068",
+      "sha256": "24713bc65c47ea1f4ca0b38dca1ce7c090132da3b26cacabaaa15c1908a71ced",
       "mode": 420
     },
     {
@@ -1396,7 +1396,7 @@
     },
     {
       "path": "codex/plugins/skz/.codex-plugin/plugin.json",
-      "sha256": "6f951f603baeedfd250342984ae2ef7b3369f82bf44fd4afa6e83a14be329056",
+      "sha256": "f88f3fa9a057f9fecc983488942047bbc402907e0d248695d77835ee6ecb8e6c",
       "mode": 420
     },
     {
@@ -2761,7 +2761,7 @@
     },
     {
       "path": "openclaw/plugins/skz/.claude-plugin/plugin.json",
-      "sha256": "f43365afffdecb6b8c5415e785afe658eecd16d2a62ae0a325383708205d7068",
+      "sha256": "24713bc65c47ea1f4ca0b38dca1ce7c090132da3b26cacabaaa15c1908a71ced",
       "mode": 420
     },
     {
@@ -4126,7 +4126,7 @@
     },
     {
       "path": "hermes/plugins/skz/plugin.yaml",
-      "sha256": "bb3f74b9e5067d6bcdc04dd18cb662a27f80c0f3b678acbef8fae18469eab8b3",
+      "sha256": "8f2fc29a78254e93f6002c513382fd0d9b6b4b2514f518a4a4dbe895f2872929",
       "mode": 420
     },
     {
@@ -6846,7 +6846,7 @@
     },
     {
       "path": "workbuddy/plugins/skz/.codebuddy-plugin/plugin.json",
-      "sha256": "f43365afffdecb6b8c5415e785afe658eecd16d2a62ae0a325383708205d7068",
+      "sha256": "24713bc65c47ea1f4ca0b38dca1ce7c090132da3b26cacabaaa15c1908a71ced",
       "mode": 420
     },
     {

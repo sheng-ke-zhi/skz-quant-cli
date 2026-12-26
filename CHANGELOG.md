@@ -1,3 +1,15 @@
+## v0.1.53 (2026-12-26)
+
+### Feat
+
+- **youpu**: 集成有谱评测、统一登录和六平台 AI 技能
+- expose portfolio position risk to agents
+
+### Fix
+
+- **auth**: 将测试站旧 OAuth 授权地址指向量化前端
+- **portfolio**: encode Chinese aliases as a single URL path segment
+
 ## v0.1.52 (2026-11-06)
 
 ### Feat
