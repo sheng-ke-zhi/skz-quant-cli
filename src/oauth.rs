@@ -92,12 +92,17 @@ fn token_endpoint(value: &str, base_url: &str) -> Result<Url, Error> {
 
 fn authorization_endpoint(value: &str, base_url: &str) -> Result<Url, Error> {
     let url = checked_url(value)?;
-    // 生产发现配置仍指向官网旧地址；量化 SPA 已部署到 quant 子域。
-    // 只兼容这个已知旧地址，其他环境与自定义部署继续使用发现结果。
-    if api_origin(base_url)?.origin() == api_origin(crate::config::DEFAULT_BASE_URL)?.origin()
+    // 量化 SPA 和 API 分域部署。只修正两个已知环境各自的旧发现地址，保留自定义地址。
+    let origin = api_origin(base_url)?;
+    if origin.origin() == api_origin(crate::config::DEFAULT_BASE_URL)?.origin()
         && url.as_str() == "https://shengkezhi.com/oauth/authorize"
     {
         return checked_url(crate::config::DEFAULT_OAUTH_AUTHORIZATION_URL);
+    }
+    if origin.as_str() == "https://tapi.shengkezhi.cn/"
+        && url.as_str() == "https://tapi.shengkezhi.cn/oauth/authorize"
+    {
+        return checked_url("https://tquant.shengkezhi.cn/oauth/authorize");
     }
     Ok(url)
 }
@@ -399,6 +404,31 @@ mod tests {
         assert_eq!(
             pkce_challenge(verifier),
             "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+        );
+    }
+
+    #[test]
+    fn test_api_legacy_authorization_uses_test_frontend_only() {
+        let endpoint = "https://tapi.shengkezhi.cn/oauth/authorize";
+        let staging = "https://tapi.shengkezhi.cn/open/v1";
+        let auth = authorization_endpoint(endpoint, staging).unwrap();
+        assert_eq!(
+            auth.as_str(),
+            "https://tquant.shengkezhi.cn/oauth/authorize"
+        );
+        assert_eq!(
+            auth.join("success").unwrap().host_str(),
+            Some("tquant.shengkezhi.cn")
+        );
+        assert_eq!(
+            authorization_endpoint(endpoint, "https://custom.example.com/open/v1")
+                .unwrap()
+                .as_str(),
+            endpoint
+        );
+        assert_eq!(
+            api_origin(staging).unwrap().as_str(),
+            "https://tapi.shengkezhi.cn/"
         );
     }
 
