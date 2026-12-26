@@ -13,7 +13,7 @@
 
 ## 身份与只读策略
 
-每条工作流开工前运行：
+有谱评测使用同一 SKZ 身份，以 `skz youpu whoami` 核对模型身份。仅查健康状态无需凭据，仅开放部分接口的 Key 按已授权范围读取。其他业务工作流开工前运行：
 
 ```bash
 skz auth status
@@ -35,6 +35,7 @@ skz whoami
 
 | 操作 | 原因 |
 |---|---|
+| `youpu start` / `youpu answer` / `youpu run` | 开考立即计时，交卷不能修改。整轮授权仅覆盖本轮，外部程序可能产生模型费用 |
 | `mine start` / `explore start` | 付费触发 |
 | `promote start` | 免费，但会保存入库并消费候选 |
 | `strategy refresh` | 按去重后的策略数付费更新实盘结果 |
@@ -191,6 +192,7 @@ DSH 网页版默认关闭 skill，装完后到 Settings → Plugins 确认 `skil
 | `skz-strategy` | 已入库策略与实盘更新 |
 | `skz-portfolio` | 组合 |
 | `skz-openapi` | 开放 API 与页面直达 |
+| `skz-youpu` | 有谱模型评测、训练期分析、作答、历史复盘和排行榜 |
 
 任务跨边界时切换到对应技能，不在当前册猜另一册的契约；本表不扩大任何技能的写权限。
 

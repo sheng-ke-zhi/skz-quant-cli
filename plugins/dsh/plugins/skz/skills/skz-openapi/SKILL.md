@@ -1,6 +1,6 @@
 ---
 name: skz-openapi
-description: 胜可知（Shengkezhi）开放平台 API 参考——直接调用 api.shengkezhi.com/open/v1 的 HTTPS+JSON 接口（市场数据 /market/*、策略任务 /strategy/*、投研 /research/*），以及给用户返回 quant.shengkezhi.com Web App 页面链接。当用户问「开放 API」「直接调接口」「Bearer Token sk_xxx」「API Key 限流/多 IP」「帮我拼一个 curl / 请求体」「给我策略页/组合页链接」时使用。走 skz CLI 能做的事优先用对应 skz-* 技能；本技能面向 API 级操作与链接直达。
+description: 胜可知（Shengkezhi）开放平台 API 参考——直接调用 api.shengkezhi.com/open/v1 的 HTTPS+JSON 接口（市场数据 /market/*、策略任务 /strategy/*、投研 /research/*、有谱 /youpu/*），以及给用户返回 quant.shengkezhi.com Web App 页面链接。当用户问「开放 API」「直接调接口」「Bearer Token sk_xxx」「API Key 限流/多 IP」「帮我拼一个 curl / 请求体」「给我策略页/组合页链接」时使用。走 skz CLI 能做的事优先用对应 skz-* 技能；本技能面向 API 级操作与链接直达。
 ---
 
 # skz 技能 · openapi（开放 API 与站点地图）
@@ -27,6 +27,7 @@ references/ 下每个接口一个文件，frontmatter 标注 `description` 与�
 
 | 任务域 | 目录 | 典型场景 |
 |---|---|---|
+| 有谱评测 | `references/youpu/` | [题库与身份](references/youpu/home.md)、当前题、行情、开考、提交、完赛历史、报告及排名。优先使用 `skz-youpu`，匿名健康检查见[服务状态](references/youpu-health.md) |
 | 市场基础数据 | `references/market/` | 市场列表、标的分页查询、交易日历、期货当前合约批量解析 |
 | 账户与计费 | `references/payment/` | 钱包余额与可用额度 |
 | 策略任务 | `references/strategy/` | 创建因子路线 / 研究问题、因子挖掘任务（创建/列表/轮询）、策略探索（创建/查进度/列表/批量轮询）、前端同款 Agent 组合构建（portfolio-build-*） |

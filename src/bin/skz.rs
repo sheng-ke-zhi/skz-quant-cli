@@ -17,6 +17,8 @@ use skz::plugin;
 use skz::retry;
 use skz::update;
 
+mod youpu;
+
 #[derive(Parser)]
 #[command(
     name = "skz",
@@ -52,6 +54,11 @@ enum Command {
     WorkbuddySetup {
         #[arg(value_parser = ["check", "reset", "restore", "disable"])]
         action: String,
+    },
+    /// 有谱模型评测、训练期分析、历史报告与排行
+    Youpu {
+        #[command(subcommand)]
+        action: youpu::YoupuCmd,
     },
     /// 数据集及标的数量（先用它选 market）
     Markets,
@@ -1021,6 +1028,7 @@ fn dispatch(cli: Cli) -> Result<(), Error> {
     match command {
         Command::Plugin { action } => run_plugin(action, pretty),
         Command::Auth { action } => run_auth(action, identity),
+        Command::Youpu { action } => youpu::dispatch(action, pretty, identity),
         Command::Markets => {
             let client = make_client(identity)?;
             let data = retry::with_retry(|| client.markets())?;
@@ -2759,10 +2767,18 @@ fn parse_targets(s: &str) -> Result<Vec<plugin::Target>, Error> {
 }
 
 fn make_client(identity: Option<&str>) -> Result<Client, Error> {
+    Ok(make_session(identity)?.0)
+}
+
+fn make_session(identity: Option<&str>) -> Result<(Client, String, &'static str), Error> {
     let mut cfg = Config::new()?;
     let selected = credentials::load_identity_for(&cfg.base_url, identity)?;
-    cfg.read_only = cfg.read_only || selected.write_policy.is_read_only();
-    Ok(Client::new(&cfg, selected.token))
+    cfg.read_only |= selected.write_policy.is_read_only();
+    Ok((
+        Client::new(&cfg, selected.token),
+        selected.name,
+        selected.auth_type,
+    ))
 }
 
 fn validate_page_size(page: u32, size: u32) -> Result<(), Error> {

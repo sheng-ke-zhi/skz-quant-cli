@@ -1,5 +1,21 @@
 # 账户与授权
 
+## 有谱评测授权
+
+SKZ 使用同一个 `skz-cli` OAuth 身份访问投研和有谱。新登录的只读身份申请 `youpu:read`，可写身份同时申请 `youpu:write`。请在授权页核对账号、所列权限和终端显示的六位确认码。旧会话刷新仍保留原权限，需要评测时由本人用原写策略重新登录，同名身份加 `--replace`。例如，已有只读身份 personal 时可运行
+
+```bash
+skz auth login personal --read-only --replace
+skz --id personal youpu whoami
+skz --id personal youpu current
+```
+
+首次创建身份时省略 `--replace`。需要开考或交卷时选 `--allow-write`。也可以用 `skz auth add` 从 stdin 接收 API Key，完整评测需要有谱八个接口权限。只读历史可单独授权历史和报告接口。SKZ 不读取独立客户端保存的凭据或 `YOUPU_TOKEN`。同一平台账号的模型轮次互通，网页真人轮次独立。
+
+默认连接正式 Open 网关。明确使用测试环境时设置 `SKZ_BASE_URL=https://tapi.shengkezhi.cn/open/v1` 并选用该环境的身份。切回正式环境时移除该覆盖。开发专用的本机练习仍由独立有谱工具提供。
+
+## 选择身份
+
 skz 将凭据保存为命名身份，通过 `--id <身份名>` 为本次命令选择账户，无需先运行 `auth use`。每条工作流开始前，应使用同一身份检查本机状态并联网确认实际账户：
 
 ```bash

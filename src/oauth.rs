@@ -14,7 +14,9 @@ use crate::credentials::{self, IdentityInfo, OAuthCredential, WritePolicy};
 use crate::error::Error;
 
 const CLIENT_ID: &str = "skz-cli";
-const SCOPES: &str = "market:read research:mining:write strategy:write";
+const READ_SCOPES: &str = "market:read research:mining:write strategy:write youpu:read";
+const WRITE_SCOPES: &str =
+    "market:read research:mining:write strategy:write youpu:read youpu:write";
 
 #[derive(Deserialize)]
 struct Discovery {
@@ -214,10 +216,19 @@ pub fn login(options: LoginOptions<'_>) -> Result<IdentityInfo, Error> {
         ("redirect_uri", &redirect),
         ("code_challenge", &challenge),
         ("code_challenge_method", "S256"),
-        ("scope", SCOPES),
+        (
+            "scope",
+            if options.write_policy.is_read_only() {
+                READ_SCOPES
+            } else {
+                WRITE_SCOPES
+            },
+        ),
         ("state", &state),
     ]);
-    eprintln!("请在运行 CLI 的电脑上打开链接并完成授权：\n{authorize}");
+    // 与量化站显示相同的短码，方便用户区分同时发起的授权。
+    let confirmation = state[..6].to_ascii_uppercase();
+    eprintln!("请在运行 CLI 的电脑上打开链接，核对终端确认码 {confirmation} 后授权\n{authorize}");
     if !options.no_browser {
         open_browser(authorize.as_str());
     }

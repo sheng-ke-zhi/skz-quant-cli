@@ -19,7 +19,7 @@ from urllib.parse import urldefrag, urljoin
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "plugin-src/books/skz-openapi/references"
 ROUTES = ROOT / "tests/plugins/open_api_routes.json"
-DOMAINS = ("market", "payment", "research", "strategy")
+DOMAINS = ("market", "payment", "research", "strategy", "youpu")
 
 
 def normalize_code_fences(text: str) -> str:
@@ -143,7 +143,11 @@ def main() -> None:
     args = parser.parse_args()
     source = args.source.resolve()
     pages = route_pages(source)
-    routes = sorted(f"{method} {route}" for _, method, route in pages)
+    # health 允许匿名访问，不属于开发者平台的逐接口授权目录。
+    routes = [f"{method} {route}" for _, method, route in pages]
+    if "GET /youpu/health" not in routes:
+        routes.append("GET /youpu/health")
+    routes.sort()
     if len(routes) != len(set(routes)):
         raise SystemExit("source docs contain duplicate method/path routes")
 

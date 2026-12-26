@@ -7237,6 +7237,14 @@ fn oauth_command(dir: &TempDir, server: &MockServer) -> std::process::Command {
 }
 
 fn oauth_login_process(dir: &TempDir, server: &MockServer) -> (std::process::Child, url::Url) {
+    oauth_login_policy(dir, server, "--read-only")
+}
+
+fn oauth_login_policy(
+    dir: &TempDir,
+    server: &MockServer,
+    policy: &str,
+) -> (std::process::Child, url::Url) {
     use std::io::BufRead;
     server.mock(|when, then| {
         when.method(GET).path("/.well-known/openid-configuration");
@@ -7251,7 +7259,7 @@ fn oauth_login_process(dir: &TempDir, server: &MockServer) -> (std::process::Chi
         "auth",
         "login",
         "browser",
-        "--read-only",
+        policy,
         "--no-browser",
         "--timeout",
         "10",
@@ -7262,11 +7270,19 @@ fn oauth_login_process(dir: &TempDir, server: &MockServer) -> (std::process::Chi
         .spawn()
         .unwrap();
     let mut reader = std::io::BufReader::new(child.stderr.take().unwrap());
+    let mut prompt = String::new();
+    reader.read_line(&mut prompt).unwrap();
     let mut line = String::new();
     reader.read_line(&mut line).unwrap();
-    line.clear();
-    reader.read_line(&mut line).unwrap();
     let url = url::Url::parse(line.trim()).unwrap();
+    let params = url
+        .query_pairs()
+        .collect::<std::collections::HashMap<_, _>>();
+    assert_eq!(params["client_id"], "skz-cli");
+    assert!(prompt.contains(&params["state"][..6].to_ascii_uppercase()));
+    let scopes: Vec<_> = params["scope"].split_whitespace().collect();
+    assert!(scopes.contains(&"market:read") && scopes.contains(&"youpu:read"));
+    assert_eq!(scopes.contains(&"youpu:write"), policy == "--allow-write");
     // 交回管道，失败测试仍能读取后续 JSON 错误。
     child.stderr = Some(reader.into_inner());
     (child, url)
@@ -7294,6 +7310,9 @@ fn oauth_callback(authorize: &url::Url, query: &str) -> String {
     stream.read_to_string(&mut response).unwrap();
     response
 }
+
+#[path = "support/youpu.rs"]
+mod youpu;
 
 #[test]
 fn oauth_login_uses_public_api_despite_internal_discovery_endpoint() {

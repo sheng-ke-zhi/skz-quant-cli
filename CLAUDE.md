@@ -43,6 +43,7 @@ Linux 系统 CA 回归还需 `python3` 和 `openssl`，仅在临时目录生成 
 
 ## 架构
 
+- `youpu/` —— 有谱模型评测、训练期查询和外部模型程序协议。仅 `query --csv` 输出 CSV，其他业务命令沿用 JSON。开考和交卷沿用只读策略，不重放，回执不确定时查当前轮次和历史。
 - `client.rs` —— ureq(blocking + rustls)客户端;端点预定义;GET=读,POST=写/触发。自身不读文件/env,构造时注入 `base_url` + `token`。
 - `config.rs` —— 默认 API 地址(`https://api.shengkezhi.com/open/v1`)+ 超时配置，创建联网客户端时读取。
 - `oauth.rs` —— CLI 浏览器 OAuth（发现配置、S256 PKCE、loopback 回调、换码/续期），凭据落盘后跳成功页；一次性授权码与 refresh token 不重试。
@@ -116,7 +117,7 @@ Linux 系统 CA 回归还需 `python3` 和 `openssl`，仅在临时目录生成 
 - `all` 只处理本机识别得到的 harness；单 target 输出对象，多 target 输出数组。dsh 除 PATH 上的 `dsh` 外，有 `~/.dsh` / `$DSH_HOME` 也算在场。
 - 技能清单只维护 `plugin-src/skills.txt`，生成器、Rust 安装器与测试共用；DSH/Hermes 的状态检查同时校验实际安装文件的 SHA256 和 Unix mode。
 - bundle 同步到 `~/.skz/plugins/<target>/source`，receipt 位于同级 `.skz-plugin-install.json`；contract 当前为 `4.3`。
-- Claude/Codex 使用本地 marketplace，OpenClaw 使用 Claude-compatible marketplace，Hermes 使用 `plugin.yaml` 和原生 skills 注册。DSH 把技能清单中的十册 skill 拷到 `$DSH_HOME/skills`（默认 `~/.dsh/skills`），不走 `dsh plugin add`。
+- Claude/Codex 使用本地 marketplace，OpenClaw 使用 Claude-compatible marketplace，Hermes 使用 `plugin.yaml` 和原生 skills 注册。DSH 把技能清单中的全部 skill 拷到 `$DSH_HOME/skills`（默认 `~/.dsh/skills`），不走 `dsh plugin add`。
 - WorkBuddy 首版仅 Windows：生成 `.codebuddy-plugin` marketplace；`src/plugin/workbuddy.rs` 优先用宿主受管 Node 调用桌面包内 `cli/bin/codebuddy`。安装位置由 `workbuddy_desktop.rs/.ps1` 共用解析当前用户/会话进程、App Paths 和安装登记，不扫描目录或猜默认路径；支持显式 `SKZ_WORKBUDDY_APP_DIR`。选定位置保存在目标状态目录的 `desktop.json`，冲突不自动换版本；只有隐藏安装器入口的 `--interactive` 可弹出定位 UI。`all` 根据受支持桌面包存在性探测，不以 Node 是否存在过滤。
 - WorkBuddy 子进程的 `CODEBUDDY_CONFIG_DIR` 与 `WORKBUDDY_CONFIG_DIR` 均指向后者指定的目录（默认 `~/.workbuddy`），工作目录使用包内入口目录，不加载当前项目 scope。原生管理文件只读，禁止直接写登记、启用配置或缓存；宿主可能错误退出 0，必须检查错误输出及事后登记/实际文件 SHA256。
 - WorkBuddy 同名市场必须指向 SKZ staging；升级拒绝其他 scope 共用的安装，卸载保留其他 scope 仍需要的市场/source。失败不写成功 receipt，`workbuddy-pending.json` 保存重试时应恢复的启用意图。同版重装会复用坏缓存，因此用 `workbuddy_gateway.rs` 临时启动宿主带随机口令认证的回环 API，检查认证后向原生 `/api/v1/plugins` 传 `options.force=true` 强制刷新；禁用 MCP 和会话保存，不发起模型任务，结束关闭子进程。维护前暂时禁用 SKZ，结束后恢复原启用意图；不直接写宿主缓存或登记，不持久化维护口令。

@@ -8,3 +8,4 @@ skz-portfolio
 skz-wallet
 skz-openapi
 skz-auto-research
+skz-youpu

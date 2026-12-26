@@ -13,3 +13,4 @@ def register(ctx) -> None:
     ctx.register_skill("skz-wallet", root / "skills" / "skz-wallet" / "SKILL.md", "SKZ wallet")
     ctx.register_skill("skz-openapi", root / "skills" / "skz-openapi" / "SKILL.md", "SKZ openapi")
     ctx.register_skill("skz-auto-research", root / "skills" / "skz-auto-research" / "SKILL.md", "SKZ auto-research")
+    ctx.register_skill("skz-youpu", root / "skills" / "skz-youpu" / "SKILL.md", "SKZ youpu")

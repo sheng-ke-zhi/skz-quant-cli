@@ -99,6 +99,12 @@ impl CredentialStore {
         })?;
         let identity = &self.identities[name];
         Ok(SelectedCredential {
+            name: name.to_owned(),
+            auth_type: if identity.oauth.is_some() {
+                "oauth"
+            } else {
+                "api_key"
+            },
             token: Token::new(identity.token.clone()),
             write_policy: identity.write_policy,
         })
@@ -106,6 +112,8 @@ impl CredentialStore {
 }
 
 pub struct SelectedCredential {
+    pub name: String,
+    pub auth_type: &'static str,
     pub token: Token,
     pub write_policy: WritePolicy,
 }

@@ -57,7 +57,7 @@ def _render_target(root: Path, target: str, version: str) -> None:
     plugin.mkdir(parents=True)
     _copy_skills(plugin, target)
 
-    description = "胜可知量化投研与策略管理能力"
+    description = "胜可知量化投研、策略管理与有谱模型评测"
     if target in {"claude", "openclaw", "workbuddy"}:
         metadata_dir = ".codebuddy-plugin" if target == "workbuddy" else ".claude-plugin"
         _write_json(
@@ -97,7 +97,7 @@ def _render_target(root: Path, target: str, version: str) -> None:
                 "interface": {
                     "displayName": "胜可知",
                     "shortDescription": description,
-                    "longDescription": "使用胜可知 CLI 完成量化研究、因子管理、候选评审、策略运营与组合管理。",
+                    "longDescription": "使用胜可知 CLI 完成量化研究、因子管理、候选评审、策略运营、组合管理与有谱模型评测。",
                     "developerName": "胜可知",
                     "category": "Productivity",
                     "capabilities": ["Instructions"],

@@ -80,12 +80,19 @@ skz --id personal portfolio list
 
 `auth status` 检查本机身份和只读状态，`whoami` 联网确认实际账户归属。多账户、API key、重新登录和远程 SSH 登录见[账户与授权说明](docs/authentication.md)。
 
+## 有谱评测
+
+用 `skz youpu health` 匿名检查服务。登录后用 `skz --id NAME youpu home` 查看题库，`skz --id NAME youpu current` 查看未完成轮次。新版 SKZ 与投研共用登录和身份选择，旧身份首次使用评测需[重新授权](docs/authentication.md#有谱评测授权)。
+
+[有谱技能](plugin-src/books/skz-youpu/SKILL.md)覆盖训练期八种图表、CSV 导出、作答和复盘。运行 `skz youpu --help` 查看命令。开考立即计时，提交无法修改。自动作答前阅读[模型程序协议](plugin-src/books/skz-youpu/references/runner.md)。
+
 ## 可以让助手做什么
 
 安装插件并登录后，直接描述你要做的事即可。
 
 | 技能 | 用途 | 你可以说 |
 | --- | --- | --- |
+| `skz-youpu` | 使用 SKZ 身份参加有谱模型评测，分析训练数据，查看成绩、报告和排行 | “帮我复盘有谱最近一轮的错题” |
 | `skz-guide` | 梳理想法、确定研究方向，衔接因子挖掘、研究问题和策略探索 | “帮我研究一个动量策略” |
 | `skz-auto-research` | 按已确认的计划串行挖掘、批量探索，生成 HTML 审核报告 | “复现这个策略，跑完出汇总报告” |
 | `skz-create-route` | 明确观察对象、经济逻辑与失效条件，查重并在确认后创建因子路线，取得路线 code | “对手盘想清楚了，帮我建这条因子路线” |
