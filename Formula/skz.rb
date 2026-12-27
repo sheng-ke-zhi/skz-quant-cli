@@ -1,28 +1,28 @@
 class Skz < Formula
   desc "面向 AI Agent 的胜可知量化研究与实盘交易命令行工具"
   homepage "https://github.com/sheng-ke-zhi/skz-quant-cli"
-  version "0.1.52"
+  version "0.1.53"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/sheng-ke-zhi/skz-quant-cli/releases/download/v0.1.52/skz-aarch64-apple-darwin.tar.gz"
-      sha256 "4bfeb5d31d69c77e4e6fb7f3e5d9b71200df0e602623ab6edd0b82696b481c65"
+      url "https://github.com/sheng-ke-zhi/skz-quant-cli/releases/download/v0.1.53/skz-aarch64-apple-darwin.tar.gz"
+      sha256 "5f5fb9185e7d7d8044e5862080186578b4a5d8dd09e219c7ec0a5c1dff7df5c7"
     end
     on_intel do
-      url "https://github.com/sheng-ke-zhi/skz-quant-cli/releases/download/v0.1.52/skz-x86_64-apple-darwin.tar.gz"
-      sha256 "4b2e6f095a204456ea4bbba5cc7d8caee9fbdf85d43df4caaf0aad9f0f442432"
+      url "https://github.com/sheng-ke-zhi/skz-quant-cli/releases/download/v0.1.53/skz-x86_64-apple-darwin.tar.gz"
+      sha256 "dd303055ca43adacc647c8175b3db8ec95b70cbfcc15d598a14bd8670a703f1a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sheng-ke-zhi/skz-quant-cli/releases/download/v0.1.52/skz-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "b3f0d0211dc9a14aefe6a28f4f9370ad0f346646bcae597c9428c79931424b05"
+      url "https://github.com/sheng-ke-zhi/skz-quant-cli/releases/download/v0.1.53/skz-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "cbbbd3b8de1c5504aec29d6ce9e87e99457cd5d135d85c77a17a3201cbb179d6"
     end
     on_intel do
-      url "https://github.com/sheng-ke-zhi/skz-quant-cli/releases/download/v0.1.52/skz-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "c3b7e8dd90c3ea47a5a5a3e90a9dfac1f99d55f13132df6a753d52d83289b64b"
+      url "https://github.com/sheng-ke-zhi/skz-quant-cli/releases/download/v0.1.53/skz-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "05bbfaf773e27f74b5b91014de11780ccab667a1c45114a35b41c878e584cfd4"
     end
   end
 
