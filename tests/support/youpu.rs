@@ -223,6 +223,9 @@ fn validations_and_read_only_block_writes_before_request() {
         call(&dir, &s, &args).assert().code(2);
     }
     for bad in [
+        json!({"skipped":true,"positive":false}),
+        json!({"skipped":true,"reason":REASON}),
+        json!({"skipped":false}),
         json!({"positive":false,"reason":REASON,"index":1}),
         json!({"positive":true,"reason":REASON,"notes":{"f":"a".repeat(501)}}),
     ] {
@@ -253,6 +256,32 @@ fn validations_and_read_only_block_writes_before_request() {
             .code(8);
     }
     target.assert_calls(0);
+}
+
+#[test]
+fn skip_is_exclusive_and_preserves_score_range() {
+    let dir = config_with_token("test");
+    let s = MockServer::start();
+    let post = s.mock(|when, then| {
+        when.method(POST)
+            .path("/open/v1/youpu/answers")
+            .json_body(json!({"id":ID,"index":9,"skipped":true}));
+        then.json_body(json!({"id":ID,"finished":1234,"scoring":{"total":null,"range":[70,100]}}));
+    });
+    call(
+        &dir,
+        &s,
+        &["answer", ID, "9", "--skip", "--positive", "false"],
+    )
+    .assert()
+    .code(2);
+    let out = success(call(&dir, &s, &["answer", ID, "9", "--skip"]));
+    assert_eq!(out["scoring"]["range"], json!([70, 100]));
+    call(&dir, &s, &["answer", ID, "9", "--stdin"])
+        .write_stdin(r#"{"skipped":true}"#)
+        .assert()
+        .success();
+    post.assert_calls(2);
 }
 
 #[test]

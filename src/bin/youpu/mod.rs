@@ -54,9 +54,12 @@ pub enum YoupuCmd {
         question: Question,
         #[arg(long, conflicts_with_all=["positive","reason","notes"])]
         stdin: bool,
-        #[arg(long, required_unless_present="stdin",action=clap::ArgAction::Set)]
+        /// 不感兴趣，跳过本题；不提交方向或理由
+        #[arg(long, conflicts_with_all=["positive","reason","notes","stdin"])]
+        skip: bool,
+        #[arg(long, required_unless_present_any=["stdin","skip"],action=clap::ArgAction::Set)]
         positive: Option<bool>,
-        #[arg(long, required_unless_present = "stdin")]
+        #[arg(long, required_unless_present_any = ["stdin", "skip"])]
         reason: Option<String>,
         /// 因子名到点评的 JSON 对象
         #[arg(long)]
@@ -107,7 +110,7 @@ pub enum YoupuCmd {
         #[arg(long)]
         tail: Option<std::num::NonZeroUsize>,
     },
-    /// 查看模型排行榜
+    /// 查看同题横评资格（样本或独立块不足时不排名）
     Ranking,
     /// 自动评测。给出 CODE 会开考，省略时仅续答。-- 后传受信任的模型程序
     Run {
@@ -180,12 +183,15 @@ pub fn dispatch(action: YoupuCmd, pretty: bool, identity: Option<&str>) -> Resul
         Answer {
             question: q,
             stdin,
+            skip,
             positive,
             reason,
             notes,
             format,
         } => {
-            let answer = if stdin {
+            let answer = if skip {
+                json!({"skipped":true})
+            } else if stdin {
                 if std::io::stdin().is_terminal() {
                     return Err(Error::Args("请从管道传入答案 JSON".into()));
                 }

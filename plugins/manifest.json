@@ -1326,7 +1326,7 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-youpu/SKILL.md",
-      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "sha256": "d20c9aaec29604bf97d9c1780ed7ac3acfdf0c924e8e426409d18640c649efd0",
       "mode": 420
     },
     {
@@ -1356,7 +1356,7 @@
     },
     {
       "path": "claude/plugins/skz/skills/skz-youpu/references/runner.md",
-      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "sha256": "91ac2335e33581be2d78e9d94966321e1c7db0e93484c3b3dfc3ef8c8c6caf58",
       "mode": 420
     },
     {
@@ -2691,7 +2691,7 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-youpu/SKILL.md",
-      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "sha256": "d20c9aaec29604bf97d9c1780ed7ac3acfdf0c924e8e426409d18640c649efd0",
       "mode": 420
     },
     {
@@ -2721,7 +2721,7 @@
     },
     {
       "path": "codex/plugins/skz/skills/skz-youpu/references/runner.md",
-      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "sha256": "91ac2335e33581be2d78e9d94966321e1c7db0e93484c3b3dfc3ef8c8c6caf58",
       "mode": 420
     },
     {
@@ -4056,7 +4056,7 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-youpu/SKILL.md",
-      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "sha256": "d20c9aaec29604bf97d9c1780ed7ac3acfdf0c924e8e426409d18640c649efd0",
       "mode": 420
     },
     {
@@ -4086,7 +4086,7 @@
     },
     {
       "path": "openclaw/plugins/skz/skills/skz-youpu/references/runner.md",
-      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "sha256": "91ac2335e33581be2d78e9d94966321e1c7db0e93484c3b3dfc3ef8c8c6caf58",
       "mode": 420
     },
     {
@@ -5421,7 +5421,7 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-youpu/SKILL.md",
-      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "sha256": "d20c9aaec29604bf97d9c1780ed7ac3acfdf0c924e8e426409d18640c649efd0",
       "mode": 420
     },
     {
@@ -5451,7 +5451,7 @@
     },
     {
       "path": "hermes/plugins/skz/skills/skz-youpu/references/runner.md",
-      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "sha256": "91ac2335e33581be2d78e9d94966321e1c7db0e93484c3b3dfc3ef8c8c6caf58",
       "mode": 420
     },
     {
@@ -6776,7 +6776,7 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-youpu/SKILL.md",
-      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "sha256": "d20c9aaec29604bf97d9c1780ed7ac3acfdf0c924e8e426409d18640c649efd0",
       "mode": 420
     },
     {
@@ -6806,7 +6806,7 @@
     },
     {
       "path": "dsh/plugins/skz/skills/skz-youpu/references/runner.md",
-      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "sha256": "91ac2335e33581be2d78e9d94966321e1c7db0e93484c3b3dfc3ef8c8c6caf58",
       "mode": 420
     },
     {
@@ -8141,7 +8141,7 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-youpu/SKILL.md",
-      "sha256": "1735de92d9ebda557584e78d5109a76c9236f0ca4d2716d059c714d7fe6bb2a4",
+      "sha256": "d20c9aaec29604bf97d9c1780ed7ac3acfdf0c924e8e426409d18640c649efd0",
       "mode": 420
     },
     {
@@ -8171,7 +8171,7 @@
     },
     {
       "path": "workbuddy/plugins/skz/skills/skz-youpu/references/runner.md",
-      "sha256": "edd5698c0027fbb4f6eba39a6859e3d2637e4f41a66109b47545c71049e27a4b",
+      "sha256": "91ac2335e33581be2d78e9d94966321e1c7db0e93484c3b3dfc3ef8c8c6caf58",
       "mode": 420
     },
     {
