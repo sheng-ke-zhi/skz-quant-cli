@@ -61,6 +61,9 @@ pub fn check_question(data: &Value, id: &str, index: u8, strategy: Option<&str>)
 
 pub fn answer_body(id: &str, index: u8, mut answer: Value) -> Result<Value> {
     validate_id(id)?;
+    if index <= 9 && answer == json!({"skipped":true}) {
+        return Ok(json!({"id":id,"index":index,"skipped":true}));
+    }
     if index > 9
         || !answer.as_object().is_some_and(|obj| {
             obj.keys()
@@ -69,7 +72,7 @@ pub fn answer_body(id: &str, index: u8, mut answer: Value) -> Result<Value> {
         || !answer["positive"].is_boolean()
     {
         return Err(Error::Args(
-            "答案只接受布尔值 positive、reason 和可选 notes，轮次和题号由 CLI 绑定".into(),
+            "请单独提交 skipped=true，或提交布尔值 positive、reason 和可选 notes，轮次和题号由 CLI 绑定".into(),
         ));
     }
     if !answer["reason"].as_str().is_some_and(|s| {
@@ -183,7 +186,8 @@ impl Evidence {
         let question = "根据策略表现判断是否有正收益预期";
         input["task"] = json!({
             "question":question,
-            "rules":["每轮随机抽取 10 个策略，每题限时 6 分钟。",question,"判断依据至少 10 字，不计空白。提交后不可修改。","答对得 10 分，答错或超时得 0 分。离开后继续计时。"],
+            "rules":["每轮随机抽取 10 个策略，整轮共用 60 分钟，离开后继续计时。",question,"判断依据至少 10 字，不计空白。提交后不可修改。","不感兴趣可单独返回 skipped=true，跳过、超时不计分。胜率项、盈亏比项各 30 分，平衡准确率、收益分离度各 20 分。打平不算赢，经济项中性。"],
+            "skip":{"skipped":true},
             "answer":{"positive":{"true":"正收益","false":"零或负收益"},"reason":"至少 10 个非空白字符，最多 2000 字","notes":"可选，键为本题 factor_name，点评最多 500 字"}
         });
         input["bank"] = self.bank.clone();

@@ -144,7 +144,7 @@ impl Client {
     }
     /// `GET /youpu/ranking`
     pub fn youpu_ranking(&self) -> Result<serde_json::Value, Error> {
-        self.youpu_read("/youpu/ranking", NO_QUERY)
+        self.youpu_read("/youpu/ranking", &[("v", "2".into())])
     }
     /// `GET /youpu/history/{id}`
     pub fn youpu_report(
