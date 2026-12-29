@@ -101,7 +101,7 @@ fn remaining(round: &Value) -> Result<Duration> {
     let now = round["now"].as_u64().ok_or_else(invalid)?;
     let deadline = round["deadline"].as_u64().ok_or_else(invalid)?;
     Ok(Duration::from_millis(
-        deadline.saturating_sub(now).min(360_000),
+        deadline.saturating_sub(now).min(3_600_000),
     ))
 }
 
