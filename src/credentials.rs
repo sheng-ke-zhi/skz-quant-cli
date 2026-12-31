@@ -150,6 +150,16 @@ pub struct AuthStatus {
 }
 
 pub fn credentials_path() -> Result<PathBuf, Error> {
+    // Windows 的 Known Folder API 会忽略 HOME 和 XDG_CONFIG_HOME。仅调试版的
+    // 集成测试子进程可隔离配置根目录，凭据仍只从该目录中的文件读取。
+    #[cfg(all(windows, debug_assertions))]
+    if let Some(dir) = std::env::var_os("SKZ_TEST_CONFIG_ROOT") {
+        let root = PathBuf::from(dir);
+        if !root.is_absolute() {
+            return Err(Error::Internal("测试配置路径必须为绝对路径".into()));
+        }
+        return Ok(root.join("skz").join("credentials"));
+    }
     let base = directories::BaseDirs::new()
         .ok_or_else(|| Error::Internal("无法定位配置目录".to_string()))?;
     #[cfg(target_os = "macos")]

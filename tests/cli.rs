@@ -32,6 +32,14 @@ fn config_with_token(token: &str) -> TempDir {
 /// 一个隔离到临时配置目录的 `skz` 命令（XDG_CONFIG_HOME + HOME 都指向它）。
 fn skz(dir: &TempDir) -> Command {
     let mut cmd = Command::cargo_bin("skz").unwrap();
+    #[cfg(windows)]
+    {
+        assert!(
+            cfg!(debug_assertions),
+            "Windows 集成测试需要隔离配置的调试版 CLI"
+        );
+        cmd.env("SKZ_TEST_CONFIG_ROOT", dir.path());
+    }
     cmd.env("XDG_CONFIG_HOME", dir.path())
         .env("HOME", dir.path())
         .env_remove("DSH_HOME")
@@ -7281,6 +7289,14 @@ fn oauth_tokens(access: &str, refresh: &str) -> serde_json::Value {
 
 fn oauth_command(dir: &TempDir, server: &MockServer) -> std::process::Command {
     let mut cmd = std::process::Command::new(env!("CARGO_BIN_EXE_skz"));
+    #[cfg(windows)]
+    {
+        assert!(
+            cfg!(debug_assertions),
+            "Windows 集成测试需要隔离配置的调试版 CLI"
+        );
+        cmd.env("SKZ_TEST_CONFIG_ROOT", dir.path());
+    }
     cmd.env("XDG_CONFIG_HOME", dir.path())
         .env("HOME", dir.path())
         .env("SKZ_BASE_URL", format!("{}/open/v1", server.base_url()));
